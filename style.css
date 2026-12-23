@@ -7,8 +7,6 @@
 /* Hallmark · waive 72 · the boxes are redaction bars and the text under them is transparent · a redaction bar hugs the word No it covers; it is not a padded label */
 /* Hallmark · dismissed 58 · the h1 reads seven words: the drawn CASE 404 is aria-hidden and counted twice */
 /* Hallmark · hero-review: in-thread · 3 findings · 3 resolved · finish-review: in-thread · 6 findings · 6 resolved · gap: none */
-@import url("./tokens.css");
-@import url("./base.css");
 
 html { scroll-behavior: smooth; }
 h2 { font-size: var(--text-section); font-weight: 900; font-stretch: 100%; line-height: 1.04; letter-spacing: var(--tracking-display); }
@@ -43,7 +41,7 @@ section:not(.hero) { padding-block: var(--section-gap); }
 
 /* hero */
 .hero { container-type: inline-size; }
-.hero__in { display: grid; align-content: space-between; gap: var(--space-xl); min-height: calc(100svh - 64px); padding-block: var(--space-xl); }
+.hero__in { display: grid; align-content: space-between; gap: var(--space-xl); min-height: min(100svh - 64px, 836px); padding-block: var(--space-xl); }
 .crash { position: relative; display: block; font-size: clamp(6rem, 15.7cqi, 14.1rem); font-weight: 900; line-height: 0.92; letter-spacing: -0.03em; }
 .crash__half { display: flex; gap: 0.16em; white-space: nowrap; transition: transform var(--dur-long) var(--ease-out); }
 .crash__half--low { position: absolute; inset: 0; transform: translateX(0.17em); }
@@ -101,6 +99,10 @@ section:not(.hero) { padding-block: var(--section-gap); }
 .phases li:nth-child(2) h3 { font-size: var(--text-display); line-height: 1; letter-spacing: var(--tracking-display); }
 .phases p { font-size: var(--text-sm); max-width: 48ch; }
 .phases li:nth-child(2) p { font-size: var(--text-md); }
+
+/* each block slides to its new place when the sort is fixed */
+.phases li { view-transition-name: match-element; }
+::view-transition-group(*) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
 
 /* clues */
 .clues__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }

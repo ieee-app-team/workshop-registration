@@ -1,23 +1,23 @@
 // The playable half of the page: five sabotaged lines, five letters.
 const EXHIBITS = {
   A: {
-    letter: 'V', file: 'headline.css', before: 'h1 { font-stretch: ', bug: 'chaos', after: '; }', answers: ['normal', '100%'],
+    letter: 'V', file: 'headline.css', before: 'h1 { font-stretch: ', bug: 'chaos', after: '; }', answers: ['normal', '100%'], result: 'The headline is whole again.',
     clues: ['headline.css, the font-stretch value.', 'The browser has no width called chaos, so every letter picks its own.', 'The everyday value is normal. Type it in.'],
   },
   B: {
-    letter: 'A', file: 'PassScreen.jsx', before: '<Button ', bug: 'onPres', after: '={getPass} />', answers: ['onPress'],
+    letter: 'A', file: 'PassScreen.jsx', before: '<Button ', bug: 'onPres', after: '={getPass} />', answers: ['onPress'], result: 'The button works and the pass is out.',
     clues: ['PassScreen.jsx, the name before the equals sign.', 'The button listens for a press. Nobody is calling it by its full name.', 'React Native spells it onPress, with two s.'],
   },
   C: {
-    letter: 'N', file: 'schedule.js', before: 'phases.sort((a, b) => ', bug: 'b - a', after: ')', answers: ['a-b'],
+    letter: 'N', file: 'schedule.js', before: 'phases.sort((a, b) => ', bug: 'b - a', after: ')', answers: ['a-b'], result: 'The schedule now runs from briefing to autopsy.',
     clues: ['schedule.js, inside the sort.', 'The subtraction decides the direction. This one runs latest first.', 'Swap the two letters: a - b.'],
   },
   D: {
-    letter: 'C', file: 'ClueBank.jsx', before: 'const [tokens, setTokens] = useState(', bug: '0', after: ')', answers: ['3'],
+    letter: 'C', file: 'ClueBank.jsx', before: 'const [tokens, setTokens] = useState(', bug: '0', after: ')', answers: ['3'], result: 'The clue bank holds 3 tokens.',
     clues: ['ClueBank.jsx, the starting state.', 'State begins at whatever useState is given. This squad starts broke.', 'Every squad starts with 3.'],
   },
   E: {
-    letter: 'E', file: 'rules.js', before: 'const aiAllowed = ', bug: 'true', after: ';', answers: ['false'],
+    letter: 'E', file: 'rules.js', before: 'const aiAllowed = ', bug: 'true', after: ';', answers: ['false'], result: 'The rule reads No AI again.',
     clues: ['rules.js, the value of aiAllowed.', 'One word decides whether chatbots get in. Read the rule, then the code.', 'The opposite of true is false.'],
   },
 };
@@ -25,6 +25,8 @@ const CLUES = [['Forensics', 0], ['Witness', 1], ['Tip-Off', 2]];
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+// Five exhibits share the same buttons, so each one says its exhibit to a screen reader.
+const label = (btn, text, key) => btn.replaceChildren(text, make('span', { className: 'visually-hidden', textContent: `, Exhibit ${key}` }));
 const solved = new Set();
 let tokens = 3;
 
@@ -55,8 +57,11 @@ function drawCode() {
 const onFix = {
   B: () => { $('[data-pass]').hidden = false; $('[data-taps]').textContent = 'Pass issued'; },
   C: () => {
-    const sort = () => $('[data-phases]').append(...$$('[data-phases] > li').reverse());
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(sort); else sort();
+    const list = $('[data-phases]');
+    const sort = () => list.append(...$$('li', list).reverse());
+    // Scoped to the list where the browser can, so the rest of the page stays clickable.
+    const stage = [list, document].find((s) => s.startViewTransition);
+    if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) stage.startViewTransition(sort); else sort();
   },
   D: () => { $('[data-count]').textContent = 3; },
 };
@@ -66,14 +71,16 @@ function buildPatch(host) {
   const x = EXHIBITS[key];
   const input = make('input', { id: `patch-${key}`, value: x.bug, autocomplete: 'off', autocapitalize: 'none', spellcheck: false, maxLength: 16 });
   input.style.setProperty('--ch', Math.max(x.bug.length, ...x.answers.map((a) => a.length)) + 1);
-  const run = make('button', { className: 'btn btn--quiet', type: 'submit', textContent: 'Run fix' });
+  const run = make('button', { className: 'btn btn--quiet', type: 'submit' });
+  label(run, 'Run fix', key);
   const say = make('p', { className: 'patch__say', role: 'status' });
   const clues = CLUES.map(([name, cost], i) => {
-    const b = make('button', { type: 'button', className: 'patch__clue', textContent: `${name}, ${cost ? cost + (cost > 1 ? ' tokens' : ' token') : 'free'}` });
+    const b = make('button', { type: 'button', className: 'patch__clue' });
+    label(b, `${name}, ${cost ? cost + (cost > 1 ? ' tokens' : ' token') : 'free'}`, key);
     let bought = !cost;
     b.onclick = () => {
       if (!bought && tokens < cost) { say.textContent = `That costs ${cost}. You have ${tokens} left. Forensics is always free.`; return; }
-      if (!bought) { tokens -= cost; bought = true; b.textContent = `${name}, paid`; }
+      if (!bought) { tokens -= cost; bought = true; label(b, `${name}, paid`, key); }
       say.textContent = cost ? `${x.clues[i]} Tokens left: ${tokens}.` : x.clues[i];
     };
     return b;
@@ -96,9 +103,9 @@ function buildPatch(host) {
     input.readOnly = true;
     input.focus({ preventScroll: true });
     run.disabled = true;
-    run.textContent = 'Fixed';
+    label(run, 'Fixed', key);
     $('.patch__clues', form).style.visibility = 'hidden'; // keeps its height, so nothing below jumps
-    say.textContent = `Fixed. Your letter is ${x.letter}.`;
+    say.textContent = `Fixed. ${x.result} Your letter is ${x.letter}.`;
     host.closest('.exhibit').classList.add('is-fixed');
     onFix[key]?.();
     drawCode();

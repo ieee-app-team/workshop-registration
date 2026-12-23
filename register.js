@@ -36,13 +36,14 @@
       const phone = $('.field', set).cloneNode(true);
       phone.className = 'field';
       $('label', phone).textContent = 'Phone';
-      Object.assign($('input', phone), { type: 'tel', autocomplete: 'tel', maxLength: 16 }).dataset.f = 'phone';
+      Object.assign($('input', phone), { type: 'tel', maxLength: 16 }).dataset.f = 'phone';
       $('[data-f=email]', set).closest('.field').after(phone);
-      $('[data-f=name]', set).autocomplete = 'name';
-      $('[data-f=email]', set).autocomplete = 'email';
     }
     $$('[data-f]', set).forEach((el) => {
       el.id = el.name = `m${n}_${el.dataset.f}`;
+      // A section per member lets the browser offer a different saved person for each.
+      const token = { name: 'name', email: 'email', phone: 'tel' }[el.dataset.f];
+      if (token) el.autocomplete = `section-m${n} ${token}`;
       el.previousElementSibling.htmlFor = el.id;
       el.nextElementSibling.id = `${el.id}-help`;
     });

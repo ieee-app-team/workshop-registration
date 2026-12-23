@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -21,8 +23,8 @@
 <header class="bar">
   <div class="container bar__in">
     <a class="wordmark" href="#main">CASE #404</a>
-    <p class="tray" role="img" data-tray aria-label="Case code: 0 of 5 letters found"></p>
-    <a class="btn" href="#register">Register</a>
+    <div class="tray" role="img" data-tray aria-label="Case code: 0 of 5 letters found"></div>
+    <a class="btn" href="#register" aria-label="Register your squad">Register</a>
   </div>
 </header>
 
@@ -85,10 +87,11 @@
 
   <section class="clues exhibit" id="exhibit-d">
     <div class="container clues__in">
-      <p class="clues__count" role="img" aria-label="Three clue tokens per squad"><span aria-hidden="true" data-count>3</span></p>
+      <div class="clues__count" role="img" aria-label="Three clue tokens per squad"><span data-count>3</span></div>
       <div>
         <h2>Three clue tokens. Spend them well.</h2>
         <table class="costs">
+          <caption class="visually-hidden">What each clue costs and tells you</caption>
           <thead><tr><th scope="col">Clue</th><th scope="col">Tokens</th><th scope="col">What it tells you</th></tr></thead>
           <tbody>
             <tr><th scope="row">Forensics</th><td>Free</td><td>Which file to search</td></tr>

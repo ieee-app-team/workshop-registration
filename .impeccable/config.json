@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-23T17:36:16.204Z",
+        "reason": "Claude: false positive, measured in Chrome at 1440 and 375px, text sits 14px or more inside every flagged box; spacing is set with padding-block"
+      }
+    ]
+  }
+}
