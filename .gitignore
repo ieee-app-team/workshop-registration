@@ -1,0 +1,22 @@
+# Design audit screenshots and logs
+.hallmark/
+
+# Registration exports: students' phone numbers and emails
+*.csv
+*.xlsx
+
+# Secrets and local settings
+.env
+.env.*
+.clasp.json
+.clasprc.json
+.claude/settings.local.json
+
+# Tools, editors, operating systems
+node_modules/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

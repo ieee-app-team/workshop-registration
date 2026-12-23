@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE #404: The Broken App Escape Room</title>
+<meta name="description" content="A 90-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of up to three. No AI, no installs. Register your squad.">
+<meta name="theme-color" content="#0D0D12">
+<meta property="og:title" content="CASE #404: The Broken App Escape Room">
+<meta property="og:description" content="The app is broken and the intern has vanished. Bring a squad and debug your way out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FF304F' d='M0 0h16v9H0z'/%3E%3Cpath fill='%2300E5FF' d='M3 9h13v7H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="#main">CASE #404</a>
+    <p class="tray" role="img" data-tray aria-label="Case code: 0 of 5 letters found"></p>
+    <a class="btn" href="#register">Register</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero exhibit on-signal" id="exhibit-a">
+    <div class="container hero__in">
+      <h1>
+        <span class="visually-hidden">CASE #404: </span>
+        <span class="crash" aria-hidden="true" data-crash>CASE #404</span>
+        <span class="hero__name">The Broken App Escape Room</span>
+      </h1>
+      <div class="hero__foot">
+        <div class="hero__pitch">
+          <p class="lead">The app is broken. The intern vanished. Your squad has 60 minutes.</p>
+          <p class="when" data-when hidden></p>
+          <a class="btn" href="#register">Register your squad</a>
+        </div>
+        <div data-patch="A"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story exhibit" id="exhibit-b">
+    <div class="container story__in">
+      <div class="story__text">
+        <h2>M. Vance pushed to production and disappeared</h2>
+        <p class="lead">The Campus Fest App goes live in two hours. Its buttons are dead, its screens are crashing, and your squad is the emergency crew.</p>
+        <div data-patch="B"></div>
+      </div>
+      <div class="phone on-light" data-slot="simulator">
+        <div class="phone__screen">
+          <p class="phone__title">Campus Fest</p>
+          <ul class="phone__list">
+            <li><b>Opening night</b><span>Main stage</span></li>
+            <li><b>Robo race</b><span>Quadrangle</span></li>
+            <li><b>Open mic</b><span>Food court</span></li>
+          </ul>
+          <div class="phone__pass" data-pass hidden><b>Admit one</b><span>Campus Fest pass, sample</span></div>
+          <button class="phone__btn" type="button" data-dead>Get my pass</button>
+          <p class="phone__log" role="status" data-taps>Taps received: 0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="time exhibit on-light" id="exhibit-c">
+    <div class="container">
+      <div class="split">
+        <h2>Ninety minutes, briefing to verdict</h2>
+        <div data-patch="C"></div>
+      </div>
+      <ol class="phases" data-phases>
+        <li style="--m:15"><time>0:00</time><h3>Briefing</h3><p>Check in, hear the story, learn the rules.</p></li>
+        <li style="--m:60"><time>0:15</time><h3>The bug hunt</h3><p>Fix Exhibits A to E in order. Each one opens the next and gives up a letter, live on the projected leaderboard.</p></li>
+        <li style="--m:15"><time>1:15</time><h3>Autopsy</h3><p>The trickiest bugs explained, then the podium.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="clues exhibit" id="exhibit-d">
+    <div class="container clues__in">
+      <p class="clues__count" role="img" aria-label="Three clue tokens per squad"><span aria-hidden="true" data-count>3</span></p>
+      <div>
+        <h2>Three clue tokens. Spend them well.</h2>
+        <table class="costs">
+          <thead><tr><th scope="col">Clue</th><th scope="col">Tokens</th><th scope="col">What it tells you</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Forensics</th><td>Free</td><td>Which file to search</td></tr>
+            <tr><th scope="row">Witness</th><td>1</td><td>Why the bug happens</td></tr>
+            <tr><th scope="row">Tip-Off</th><td>2</td><td>The line to fix, and how</td></tr>
+          </tbody>
+        </table>
+        <p class="clues__tie">Tied squads are split by tokens left over.</p>
+        <div data-patch="D"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules exhibit on-signal" id="exhibit-e">
+    <div class="container">
+      <h2 class="oath"><span><span class="cut">No</span> AI.</span> <span><span class="cut">No</span> shortcuts.</span> <span class="oath__end">Just you vs. the system.</span></h2>
+      <div class="split">
+        <p class="lead">ChatGPT, Gemini, Copilot and Claude stay out of the room. Screens are recorded and monitored while you play.</p>
+        <div data-patch="E"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="code" id="code">
+    <div class="container">
+      <h2>Five fixes spell the case code</h2>
+      <ol class="slots" data-slots></ol>
+      <p class="lead code__note" role="status" data-code-note>Every exhibit on this page has one real bug. Fix the line, take the letter.</p>
+    </div>
+  </section>
+
+  <section class="reg on-light" id="register">
+    <div class="container reg__in">
+      <div class="reg__facts">
+        <h2>Register your squad</h2>
+        <p class="lead">This form is the one thing Vance never touched. Every field is required.</p>
+        <dl class="facts" data-facts>
+          <div><dt>Bring</dt><dd>One laptop with Chrome. Nothing to install.</dd></div>
+          <div><dt>Know</dt><dd>Basic programming. Any department, any year.</dd></div>
+          <div><dt>Leave with</dt><dd>An e-certificate each.</dd></div>
+        </dl>
+      </div>
+
+      <form class="form" data-register method="post" novalidate>
+        <noscript><p>Registration needs JavaScript. Turn it on and reload this page.</p></noscript>
+        <div class="field">
+          <label for="squad">Squad name</label>
+          <input id="squad" name="squad" autocomplete="off" maxlength="40" required>
+          <p class="field__help" id="squad-help"></p>
+        </div>
+        <fieldset class="seg"><legend>Squad size</legend><div data-sizes></div></fieldset>
+        <div data-members></div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" required><span>We will play without AI tools, and we agree to our screens being recorded during the event.</span></label>
+          <p class="field__help" id="consent-help"></p>
+        </div>
+        <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn--wide" type="submit">Register squad</button>
+        <p class="form__status" role="status" data-status></p>
+      </form>
+
+      <div class="done" data-done tabindex="-1" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p><b>IEEE Computer Society</b><br>App Development Team</p>
+    <p data-contact hidden></p>
+    <a href="#main">Back to the crash</a>
+  </div>
+</footer>
+
+<template id="member">
+  <fieldset class="member">
+    <legend></legend>
+    <div class="field field--wide"><label>Full name</label><input data-f="name" autocomplete="off" maxlength="80" required><p class="field__help"></p></div>
+    <div class="field"><label>Register number</label><input data-f="regno" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required><p class="field__help"></p></div>
+    <div class="field"><label>Email</label><input data-f="email" type="email" autocomplete="off" spellcheck="false" maxlength="120" required><p class="field__help"></p></div>
+    <div class="field"><label>Department</label><input data-f="dept" autocomplete="off" maxlength="60" required><p class="field__help"></p></div>
+    <div class="field"><label>Year</label><select data-f="year" required><option value="">Choose a year</option><option>1</option><option>2</option><option>3</option><option>4</option></select><p class="field__help"></p></div>
+  </fieldset>
+</template>
+
+<script src="config.js"></script>
+<script src="exhibits.js"></script>
+<script src="register.js"></script>
+</body>
+</html>
