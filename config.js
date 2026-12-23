@@ -8,7 +8,7 @@ window.CASE404 = {
 
   date: null,      // e.g. '14 February 2027, 10:00 am'
   venue: null,     // e.g. 'CSE Seminar Hall, Block A'
-  fee: null,       // e.g. '₹150 a squad'
+  fee: 'Free',
   deadline: null,  // e.g. '10 February 2027'
   prizes: null,    // e.g. '₹5,000 prize pool'
   contact: null,   // an email address, shown in the footer
