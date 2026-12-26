@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room — Admin</title>
+<meta name="theme-color" content="#0D0D12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FF304F' d='M0 0h16v9H0z'/%3E%3Cpath fill='%2300E5FF' d='M3 9h13v7H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="admin.css?v=7">
+</head>
+<body>
+<a class="skip" href="#admin-main">Skip to content</a>
+
+<header class="admin-bar">
+  <div class="container admin-bar__in">
+    <a class="admin-wordmark" href="index.html">ESCAPE ROOM <span class="admin-tag">ADMIN</span></a>
+    <div class="admin-bar__actions">
+      <a class="btn btn--quiet" href="index.html">View site</a>
+      <button class="btn" type="button" data-signout hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main id="admin-main" class="container admin-main">
+  <!-- Sign-in Card (PIN only; Apps Script URL lives inside the dashboard) -->
+  <section class="card auth-card" data-auth>
+    <div class="org-lockup" aria-label="Presented by Rajalakshmi Engineering College and IEEE Computer Society REC Student Chapter">
+      <span class="org-lockup__rec"><img src="assets/rec-logo.png?v=2" alt="Rajalakshmi Engineering College" width="800" height="306"></span>
+      <span class="org-lockup__sep" aria-hidden="true"></span>
+      <span class="org-lockup__ieee"><img src="assets/ieee-cs-logo.png" alt="IEEE Computer Society REC Student Chapter" width="800" height="290"></span>
+    </div>
+    <h1>Organiser Sign In</h1>
+    <p class="muted">Enter your admin PIN to view/edit registrations, toggle event-day check-in, copy filtered emails, export Excel files, and manage the entire site live.</p>
+
+    <form class="admin-form" data-login-form novalidate>
+      <div class="field">
+        <label for="admin-pin">Admin PIN / Password</label>
+        <input id="admin-pin" name="pin" type="password" placeholder="Enter your admin PIN" autocomplete="current-password" required>
+      </div>
+      <div class="auth-card__actions">
+        <button class="btn btn--accent" type="submit" data-login-btn>Sign in</button>
+        <button class="btn btn--quiet" type="button" data-reset-endpoint hidden>Reset saved URL</button>
+      </div>
+      <p class="status-msg" role="status" data-login-status></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="dashboard" data-dashboard hidden>
+    <div class="conn-banner" data-conn-banner hidden>
+      <p><strong>Google Sheets not connected yet.</strong> Paste your Apps Script Web App URL inside Event Details to sync registrations and live edits.</p>
+      <button class="btn btn--accent" type="button" data-go-connect>Connect Google Sheet</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__label">Squads registered</span>
+        <strong class="stat__value" data-stat-squads>0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Total participants</span>
+        <strong class="stat__value" data-stat-members>0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Checked in</span>
+        <strong class="stat__value" data-stat-checkedin>0 / 0</strong>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Registration status</span>
+        <strong class="stat__value"><span class="pill" data-stat-status>Open</span></strong>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="registrations">Registrations</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="details">Event Details &amp; Site Controls</button>
+    </div>
+
+    <!-- Registrations Panel -->
+    <div class="panel" role="tabpanel" data-panel="registrations">
+      <div class="toolbar">
+        <div class="toolbar__filters">
+          <input class="toolbar__search" type="search" placeholder="Search squad, name, reg no, email…" aria-label="Search registrations" data-search>
+          <select class="toolbar__select" aria-label="Filter by department" data-filter-dept>
+            <option value="">All depts</option>
+          </select>
+          <select class="toolbar__select" aria-label="Filter by year" data-filter-year>
+            <option value="">All years</option>
+            <option value="1">Year 1</option>
+            <option value="2">Year 2</option>
+            <option value="3">Year 3</option>
+            <option value="4">Year 4</option>
+          </select>
+          <select class="toolbar__select" aria-label="Filter by check-in status" data-filter-checkin>
+            <option value="">All check-ins</option>
+            <option value="yes">Checked in</option>
+            <option value="no">Not checked in</option>
+          </select>
+        </div>
+        <div class="toolbar__btns">
+          <button class="btn btn--quiet" type="button" data-refresh>Refresh</button>
+          <button class="btn btn--quiet" type="button" data-copy-emails>Copy Emails</button>
+          <button class="btn btn--accent" type="button" data-export-xlsx>Download Excel (.xlsx)</button>
+          <button class="btn btn--quiet" type="button" data-export-csv>Download CSV</button>
+        </div>
+      </div>
+
+      <p class="status-msg" role="status" data-reg-status></p>
+
+      <div class="table-wrap">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th scope="col">Registered</th>
+              <th scope="col">Squad</th>
+              <th scope="col">Size</th>
+              <th scope="col">Lead phone</th>
+              <th scope="col">Members</th>
+              <th scope="col">Check-in</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody data-reg-body></tbody>
+        </table>
+      </div>
+      <p class="empty-msg" data-reg-empty hidden>No matching registrations found.</p>
+    </div>
+
+    <!-- Event Details & Site Controls Panel -->
+    <div class="panel" role="tabpanel" data-panel="details" hidden>
+      <!-- Compact Collapsible Google Sheets Connection Bar -->
+      <div class="card conn-bar" data-conn-card>
+        <div class="conn-head">
+          <div class="conn-title">
+            <h2>Google Sheets Connection</h2>
+            <span class="pill is-warn" data-conn-pill>Not connected</span>
+          </div>
+          <div class="conn-quick">
+            <button class="btn btn--quiet btn--sm" type="button" data-test-url>Test URL</button>
+            <button class="btn btn--quiet btn--sm" type="button" data-copy-config>Copy config.js</button>
+            <button class="btn btn--quiet btn--sm" type="button" data-toggle-conn>Edit URL</button>
+          </div>
+        </div>
+
+        <div class="conn-body" data-conn-body>
+          <p class="muted">Paste your deployed Google Apps Script Web App URL (ending in <code>/exec</code>). Click <strong>Copy config.js</strong> when ready to publish the site for everyone.</p>
+          <form class="admin-form" data-connect-form novalidate>
+            <div class="conn-input-row">
+              <div class="field">
+                <label for="admin-endpoint">Apps Script Web App URL</label>
+                <input id="admin-endpoint" name="endpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false" required>
+              </div>
+              <button class="btn btn--accent" type="submit" data-connect-btn>Connect &amp; Sync</button>
+              <button class="btn btn--danger" type="button" data-disconnect-btn hidden>Disconnect</button>
+            </div>
+            <p class="status-msg" role="status" data-conn-status></p>
+          </form>
+
+          <details class="setup-hint" data-setup-hint>
+            <summary>How to get your Apps Script URL</summary>
+            <ol>
+              <li>Create a Google Sheet and open <strong>Extensions → Apps Script</strong>.</li>
+              <li>Paste the latest <code>apps-script/Code.gs</code> (<code>ADMIN_KEY</code> is already set to your PIN) and save.</li>
+              <li>Click <strong>Deploy → New deployment → Web app</strong> (or Manage deployments → Edit → <strong>New version</strong>; Execute as: <strong>Me</strong>, Access: <strong>Anyone</strong>).</li>
+              <li>Copy the <code>/exec</code> URL, paste it above, and click <strong>Connect &amp; Sync</strong>.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+
+      <!-- 2x2 Bento Grid for Live Event Details & Site Controls -->
+      <form class="settings-form" data-config-form novalidate>
+        <div class="settings-grid">
+          <!-- Card 1: Event & Venue -->
+          <section class="setting-card">
+            <div class="setting-card__head">
+              <span class="setting-card__num">01</span>
+              <div>
+                <h3>Event &amp; Venue</h3>
+                <p>Core details shown in the hero, event brief, and footer.</p>
+              </div>
+            </div>
+
+            <label class="switch-row">
+              <span class="switch-row__text">
+                <strong>Registration open</strong>
+                <small>Toggle off to pause sign-ups immediately</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" name="open" data-cfg="open">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+
+            <div class="card-fields">
+              <div class="field">
+                <label for="cfg-date">Event date &amp; time</label>
+                <input id="cfg-date" name="date" type="text" placeholder="e.g. 14 Feb 2027, 10:00 am" maxlength="240" data-cfg="date">
+              </div>
+              <div class="field">
+                <label for="cfg-venue">Venue</label>
+                <input id="cfg-venue" name="venue" type="text" placeholder="e.g. CSE Seminar Hall" maxlength="240" data-cfg="venue">
+              </div>
+              <div class="field">
+                <label for="cfg-fee">Fee</label>
+                <input id="cfg-fee" name="fee" type="text" placeholder="e.g. Free" maxlength="240" data-cfg="fee">
+              </div>
+              <div class="field">
+                <label for="cfg-prizes">Prizes</label>
+                <input id="cfg-prizes" name="prizes" type="text" placeholder="e.g. ₹5,000 pool" maxlength="240" data-cfg="prizes">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-contact">Contact email</label>
+                <input id="cfg-contact" name="contact" type="email" placeholder="e.g. ieeecs@rajalakshmi.edu.in" maxlength="240" data-cfg="contact">
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Capacity & Auto-Close -->
+          <section class="setting-card">
+            <div class="setting-card__head">
+              <span class="setting-card__num">02</span>
+              <div>
+                <h3>Capacity &amp; Auto-Close</h3>
+                <p>Team sizes, live spots-left badge, and cutoff timer.</p>
+              </div>
+            </div>
+
+            <div class="card-fields">
+              <div class="field">
+                <label for="cfg-min">Min team size</label>
+                <input id="cfg-min" name="minTeam" type="number" min="1" max="6" required data-cfg="minTeam">
+              </div>
+              <div class="field">
+                <label for="cfg-max">Max team size</label>
+                <input id="cfg-max" name="maxTeam" type="number" min="1" max="6" required data-cfg="maxTeam">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-cap">Max squads capacity (shows live spots left)</label>
+                <input id="cfg-cap" name="maxSquads" type="number" min="1" max="10000" placeholder="Leave blank for unlimited" data-cfg="maxSquads">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-deadline">Display deadline text</label>
+                <input id="cfg-deadline" name="deadline" type="text" placeholder="e.g. 10 February 2027" maxlength="240" data-cfg="deadline">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-deadline-at">Auto-close cutoff (optional)</label>
+                <input id="cfg-deadline-at" name="deadlineAt" type="datetime-local" data-cfg="deadlineAt">
+                <span class="field-hint">Form closes automatically on both the site and server when this time passes.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 3: Banner, Messages & WhatsApp -->
+          <section class="setting-card">
+            <div class="setting-card__head">
+              <span class="setting-card__num">03</span>
+              <div>
+                <h3>Banner, Messages &amp; WhatsApp</h3>
+                <p>Top announcement bar, form replies, and private invite link.</p>
+              </div>
+            </div>
+
+            <label class="switch-row">
+              <span class="switch-row__text">
+                <strong>Show announcement banner</strong>
+                <small>Displays a sleek notice bar beneath the navbar</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" name="bannerEnabled" data-cfg="bannerEnabled">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+
+            <div class="card-fields">
+              <div class="field field--full">
+                <label for="cfg-banner-text">Announcement banner text</label>
+                <input id="cfg-banner-text" name="bannerText" type="text" placeholder="e.g. Venue changed to Seminar Hall B!" maxlength="240" data-cfg="bannerText">
+                <div class="banner-preview" data-banner-preview hidden>
+                  <span class="banner-preview__dot" aria-hidden="true"></span>
+                  <span data-banner-preview-text></span>
+                </div>
+              </div>
+              <div class="field field--full">
+                <label for="cfg-closed-msg">Closed message</label>
+                <input id="cfg-closed-msg" name="closedMessage" type="text" placeholder="e.g. Registrations are full! Follow us for updates." maxlength="240" data-cfg="closedMessage">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-confirm-msg">Confirmation message (after registering)</label>
+                <input id="cfg-confirm-msg" name="confirmMessage" type="text" placeholder="e.g. Report to Block A by 9:30 am." maxlength="240" data-cfg="confirmMessage">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-wa-url">Private WhatsApp group link</label>
+                <input id="cfg-wa-url" name="whatsappUrl" type="url" placeholder="https://chat.whatsapp.com/..." maxlength="300" data-cfg="whatsappUrl">
+                <span class="field-hint">Hidden in the Google Sheet — shown only after a squad finishes registering.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 4: Footer Content -->
+          <section class="setting-card">
+            <div class="setting-card__head">
+              <span class="setting-card__num">04</span>
+              <div>
+                <h3>Footer Content</h3>
+                <p>Customize the tagline, live status bar, and format bullets.</p>
+              </div>
+            </div>
+
+            <div class="card-fields">
+              <div class="field field--full">
+                <label for="cfg-footer-tagline">Footer tagline</label>
+                <input id="cfg-footer-tagline" name="footerTagline" type="text" placeholder="Fix the app. Beat the clock." maxlength="240" data-cfg="footerTagline">
+              </div>
+              <div class="field field--full">
+                <label for="cfg-footer-status">Status bar text</label>
+                <input id="cfg-footer-status" name="footerStatus" type="text" placeholder="Leave blank for automatic status" maxlength="240" data-cfg="footerStatus">
+                <div class="presets">
+                  <button class="preset-btn" type="button" data-status-preset="SYSTEM STATUS: REGISTRATION ACTIVE · REC STUDENT CHAPTER">Active</button>
+                  <button class="preset-btn" type="button" data-status-preset="SYSTEM STATUS: SPOTS ALMOST FULL · REC STUDENT CHAPTER">Almost Full</button>
+                  <button class="preset-btn" type="button" data-status-preset="SYSTEM STATUS: REGISTRATION CLOSED · REC STUDENT CHAPTER">Closed</button>
+                </div>
+              </div>
+              <div class="field field--full">
+                <label for="cfg-footer-bullets">Format bullets (one per line)</label>
+                <textarea id="cfg-footer-bullets" name="footerBullets" rows="5" maxlength="600" placeholder="90 mins total · 60m bug hunt&#10;Squads of 2–3 · Any department&#10;Bring 1 laptop with Chrome&#10;No AI tools · E-certificates" data-cfg="footerBullets"></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Save Bar -->
+        <div class="save-bar">
+          <p class="save-bar__note">Changes sync to Google Sheets <code>Config</code> tab and update the live site right away.</p>
+          <p class="status-msg save-bar__status" role="status" data-config-status></p>
+          <button class="btn btn--accent save-bar__btn" type="submit" data-save-config>Save All Settings</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Edit Squad Modal -->
+<dialog class="modal" data-edit-modal aria-labelledby="edit-modal-title">
+  <form class="modal__box admin-form" data-edit-form novalidate>
+    <div class="modal__head">
+      <h2 id="edit-modal-title">Edit Squad</h2>
+      <button class="btn btn--quiet btn--sm" type="button" data-edit-close aria-label="Close">Close</button>
+    </div>
+
+    <div class="details-grid">
+      <div class="field">
+        <label for="edit-squad">Squad name</label>
+        <input id="edit-squad" type="text" maxlength="40" required data-edit-squad>
+      </div>
+      <div class="field">
+        <label for="edit-phone">Lead phone</label>
+        <input id="edit-phone" type="tel" maxlength="16" required data-edit-phone>
+      </div>
+    </div>
+
+    <div class="edit-members" data-edit-members></div>
+
+    <div class="edit-members__actions">
+      <button class="btn btn--quiet btn--sm" type="button" data-edit-add>+ Add member</button>
+    </div>
+
+    <p class="status-msg" role="status" data-edit-status></p>
+
+    <div class="modal__foot">
+      <button class="btn btn--quiet" type="button" data-edit-cancel>Cancel</button>
+      <button class="btn btn--accent" type="submit" data-edit-save>Save Changes</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<script src="config.js"></script>
+<script src="xlsx.js"></script>
+<script src="admin.js?v=4"></script>
+</body>
+</html>

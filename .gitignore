@@ -14,6 +14,9 @@
 
 # Tools, editors, operating systems
 node_modules/
+.npm-local/
+.impeccable/
+dist/
 *.log
 .vscode/
 .idea/

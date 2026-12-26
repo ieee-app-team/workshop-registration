@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CASE #404: The Broken App Escape Room</title>
-<meta name="description" content="A 90-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of up to three. No AI, no installs. Register your squad.">
+<title>Escape Room</title>
+<meta name="description" content="A 90-minute debugging escape room (60 minutes on the clock) from the IEEE Computer Society App Development Team. Squads of up to three. No AI, no installs. Register your squad.">
 <meta name="theme-color" content="#0D0D12">
-<meta property="og:title" content="CASE #404: The Broken App Escape Room">
+<meta property="og:title" content="Escape Room">
 <meta property="og:description" content="The app is broken and the intern has vanished. Bring a squad and debug your way out.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23FF304F' d='M0 0h16v9H0z'/%3E%3Cpath fill='%2300E5FF' d='M3 9h13v7H3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -22,25 +22,37 @@
 
 <header class="bar">
   <div class="container bar__in">
-    <a class="wordmark" href="#main">CASE #404</a>
+    <a class="bar__logos" href="#main" aria-label="Escape Room — Rajalakshmi Engineering College and IEEE Computer Society">
+      <img class="bar__logo bar__logo--rec" src="assets/rec-logo.png?v=2" alt="Rajalakshmi Engineering College" width="800" height="306">
+      <span class="bar__sep" aria-hidden="true"></span>
+      <img class="bar__logo bar__logo--ieee" src="assets/ieee-cs-logo.png" alt="IEEE Computer Society REC Student Chapter" width="800" height="290">
+    </a>
     <div class="tray" role="img" data-tray aria-label="Case code: 0 of 5 letters found"></div>
     <a class="btn" href="#register" aria-label="Register your squad">Register</a>
   </div>
 </header>
+
+<div class="announce" data-announce role="region" aria-label="Event announcement" hidden>
+  <div class="container announce__in">
+    <span class="announce__dot" aria-hidden="true"></span>
+    <p data-announce-text></p>
+  </div>
+</div>
 
 <main id="main">
 
   <section class="hero exhibit on-signal" id="exhibit-a">
     <div class="container hero__in">
       <h1>
-        <span class="visually-hidden">CASE #404: </span>
-        <span class="crash" aria-hidden="true" data-crash>CASE #404</span>
-        <span class="hero__name">The Broken App Escape Room</span>
+        <span class="visually-hidden">Escape Room: </span>
+        <span class="crash" aria-hidden="true" data-crash>ESCAPE ROOM</span>
+        <span class="hero__name">The Broken App</span>
       </h1>
       <div class="hero__foot">
         <div class="hero__pitch">
-          <p class="lead">The app is broken. The intern vanished. Your squad has 60 minutes.</p>
+          <p class="lead">The app is broken. The intern vanished. 90 minutes total — 60 minutes on the debugging clock.</p>
           <p class="when" data-when hidden></p>
+          <p class="spots" data-spots hidden></p>
           <a class="btn" href="#register">Register your squad</a>
         </div>
         <div data-patch="A"></div>
@@ -126,43 +138,113 @@
   <section class="reg on-light" id="register">
     <div class="container reg__in">
       <div class="reg__facts">
-        <h2>Register your squad</h2>
-        <p class="lead">This form is the one thing Vance never touched. Every field is required.</p>
-        <dl class="facts" data-facts>
-          <div><dt>Bring</dt><dd>One laptop with Chrome. Nothing to install.</dd></div>
-          <div><dt>Know</dt><dd>Basic programming. Any department, any year.</dd></div>
-          <div><dt>Leave with</dt><dd>An e-certificate each.</dd></div>
-        </dl>
+        <div class="reg__intro">
+          <p class="reg__eyebrow">// CASE DISPATCH · SQUAD ENTRY</p>
+          <h2>Register your squad</h2>
+          <p class="lead">This form is the one thing Vance never touched. Every field is required.</p>
+          <p class="spots spots--light" data-spots hidden></p>
+        </div>
+        <div class="facts-card">
+          <p class="facts-card__head">Event Brief</p>
+          <dl class="facts" data-facts>
+            <div><dt>Bring</dt><dd>One laptop with Chrome. Nothing to install.</dd></div>
+            <div><dt>Know</dt><dd>Basic programming. Any department, any year.</dd></div>
+            <div><dt>Leave with</dt><dd>An e-certificate each.</dd></div>
+          </dl>
+        </div>
       </div>
 
-      <form class="form" data-register method="post" novalidate>
-        <noscript><p>Registration needs JavaScript. Turn it on and reload this page.</p></noscript>
-        <div class="field">
-          <label for="squad">Squad name</label>
-          <input id="squad" name="squad" autocomplete="off" maxlength="40" required>
-          <p class="field__help" id="squad-help"></p>
-        </div>
-        <fieldset class="seg"><legend>Squad size</legend><div data-sizes></div></fieldset>
-        <div data-members></div>
-        <div class="field">
-          <label class="check"><input type="checkbox" name="consent" required><span>We will play without AI tools, and we agree to our screens being recorded during the event.</span></label>
-          <p class="field__help" id="consent-help"></p>
-        </div>
-        <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn--wide" type="submit">Register squad</button>
-        <p class="form__status" role="status" data-status></p>
-      </form>
+      <div class="reg__panel">
+        <form class="form" data-register method="post" novalidate>
+          <noscript><p>Registration needs JavaScript. Turn it on and reload this page.</p></noscript>
+          <div class="form__head">
+            <div>
+              <h3>Squad Registration</h3>
+              <p class="form__sub">Takes under a minute · @rajalakshmi.edu.in emails only</p>
+            </div>
+            <ol class="form__steps" aria-hidden="true">
+              <li><b>01</b> Squad</li>
+              <li><b>02</b> Members</li>
+              <li><b>03</b> Confirm</li>
+            </ol>
+          </div>
 
-      <div class="done" data-done tabindex="-1" hidden></div>
+          <div class="form__top">
+            <div class="field">
+              <label for="squad">Squad name</label>
+              <input id="squad" name="squad" placeholder="e.g. Null Pointers" autocomplete="off" maxlength="40" required>
+              <p class="field__help" id="squad-help"></p>
+            </div>
+            <fieldset class="seg"><legend>Squad size</legend><div data-sizes></div></fieldset>
+          </div>
+
+          <div class="members-grid" data-members></div>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" name="consent" required><span>We will play without AI tools, and we agree to our screens being recorded during the event.</span></label>
+            <p class="field__help" id="consent-help"></p>
+          </div>
+          <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="form__foot">
+            <button class="btn btn--wide form__submit" type="submit">Register squad →</button>
+            <p class="form__status" role="status" data-status></p>
+          </div>
+        </form>
+
+        <p class="closed-card lead" data-closed hidden>Registration has closed.</p>
+        <div class="done" data-done tabindex="-1" hidden></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="container foot__in">
-    <p><b>IEEE Computer Society</b><br>App Development Team</p>
-    <p data-contact hidden></p>
-    <a href="#main">Back to the crash</a>
+    <div class="foot__hero">
+      <div class="foot__cta-copy">
+        <p class="foot__eyebrow">// ESCAPE ROOM · IEEE CS REC</p>
+        <h2 data-footer-tagline>Fix the app. Beat the clock.</h2>
+      </div>
+      <a class="btn foot__cta" href="#register">Register your squad</a>
+    </div>
+
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <div class="foot__logos">
+          <img class="foot__logo foot__logo--rec" src="assets/rec-logo.png?v=2" alt="Rajalakshmi Engineering College" width="800" height="306">
+          <span class="foot__sep" aria-hidden="true"></span>
+          <img class="foot__logo foot__logo--ieee" src="assets/ieee-cs-logo.png" alt="IEEE Computer Society REC Student Chapter" width="800" height="290">
+        </div>
+        <p class="foot__desc">Presented by Rajalakshmi Engineering College &amp; IEEE Computer Society — App Development Team.</p>
+        <p class="foot__contact" data-contact hidden></p>
+      </div>
+
+      <nav class="foot__col" aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <ul class="foot__list">
+          <li><a href="#exhibit-b">The Story</a></li>
+          <li><a href="#exhibit-c">90-Min Schedule</a></li>
+          <li><a href="#exhibit-d">Clue Tokens</a></li>
+          <li><a href="#exhibit-e">Event Rules</a></li>
+          <li><a href="#code">Case Code</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot__col">
+        <h3>Format</h3>
+        <ul class="foot__specs" data-footer-bullets>
+          <li>90 mins total · 60m bug hunt</li>
+          <li>Squads of 2–3 · Any department</li>
+          <li>Bring 1 laptop with Chrome</li>
+          <li>No AI tools · E-certificates</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <p class="foot__status"><span class="foot__dot" data-footer-dot aria-hidden="true"></span><span data-footer-status>SYSTEM STATUS: REGISTRATION ACTIVE · REC STUDENT CHAPTER</span></p>
+      <a class="foot__top" href="#main">Back to top ↑</a>
+    </div>
   </div>
 </footer>
 
@@ -171,14 +253,14 @@
     <legend></legend>
     <div class="field field--wide"><label>Full name</label><input data-f="name" autocomplete="off" maxlength="80" required><p class="field__help"></p></div>
     <div class="field"><label>Register number</label><input data-f="regno" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required><p class="field__help"></p></div>
-    <div class="field"><label>Email</label><input data-f="email" type="email" autocomplete="off" spellcheck="false" maxlength="120" required><p class="field__help"></p></div>
+    <div class="field"><label>College email</label><input data-f="email" type="email" placeholder="name@rajalakshmi.edu.in" autocomplete="off" spellcheck="false" maxlength="120" required><p class="field__help"></p></div>
     <div class="field"><label>Department</label><input data-f="dept" autocomplete="off" maxlength="60" required><p class="field__help"></p></div>
     <div class="field"><label>Year</label><select data-f="year" required><option value="">Choose a year</option><option>1</option><option>2</option><option>3</option><option>4</option></select><p class="field__help"></p></div>
   </fieldset>
 </template>
 
 <script src="config.js"></script>
-<script src="exhibits.js"></script>
-<script src="register.js"></script>
+<script src="exhibits.js?v=2"></script>
+<script src="register.js?v=5"></script>
 </body>
 </html>

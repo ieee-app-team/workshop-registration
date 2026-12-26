@@ -31,10 +31,10 @@ const solved = new Set();
 let tokens = 3;
 
 // Exhibit A: the headline is drawn twice, cut across the middle, so the halves can tear apart.
-const WIDTHS = [125, 62, 80, 125, 62, 125, 62, 118];
+const WIDTHS = [125, 62, 85, 125, 62, 115, 62, 125, 62, 118];
 $('[data-crash]').replaceChildren(...['top', 'low'].map((half) => {
   let i = 0;
-  const words = ['CASE', '#404'].map((w) => make('span', { className: 'crash__word' }, ...[...w].map((ch) => {
+  const words = ['ESCAPE', 'ROOM'].map((w) => make('span', { className: 'crash__word' }, ...[...w].map((ch) => {
     const s = make('span', { textContent: ch });
     s.style.setProperty('--w', WIDTHS[i++] + '%');
     return s;
