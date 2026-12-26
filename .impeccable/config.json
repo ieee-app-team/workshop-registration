@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-12-23T17:36:16.204Z",
         "reason": "Claude: false positive, measured in Chrome at 1440 and 375px, text sits 14px or more inside every flagged box; spacing is set with padding-block"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-26T17:13:43.095Z",
+        "reason": "Claude: false positive, measured in Chrome: h1 176px, h2 52px, h3-level 25px, lede 21px, body 16px at 1440; 77/32/20/18/16 at 375. Sizes are clamp() tokens."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "admin.html"
+        ],
+        "createdAt": "2026-12-26T17:13:43.252Z",
+        "reason": "Claude: false positive, measured in Chrome at 1440 and 375px: 13px or more above and below; the zero left inset is the page gutter, on ruled rows with no side border"
       }
     ]
   }

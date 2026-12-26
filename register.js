@@ -43,7 +43,6 @@
   const footerTaglineEl = $('[data-footer-tagline]');
   const footerBulletsEl = $('[data-footer-bullets]');
   const footerStatusEl = $('[data-footer-status]');
-  const footerDotEl = $('[data-footer-dot]');
 
   const DEFAULT_FOOTER_TAGLINE = footerTaglineEl ? footerTaglineEl.textContent : 'Fix the app. Beat the clock.';
   const DEFAULT_FOOTER_BULLETS = footerBulletsEl ? $$('li', footerBulletsEl).map((li) => li.textContent) : [];
@@ -133,13 +132,13 @@
       el.hidden = false;
       el.classList.remove('spots--low', 'spots--full');
       if (m.spotsLeft <= 0) {
-        el.textContent = 'All spots filled';
+        el.textContent = 'Every squad place is taken';
         el.classList.add('spots--full');
       } else if (m.spotsLeft === 1) {
-        el.textContent = 'Only 1 spot left';
+        el.textContent = 'Only 1 squad place left';
         el.classList.add('spots--low');
       } else {
-        el.textContent = `${m.spotsLeft} spots left`;
+        el.textContent = `${m.spotsLeft} squad places left`;
         if (m.spotsLeft <= 5) el.classList.add('spots--low');
       }
     });
@@ -156,19 +155,14 @@
       footerBulletsEl.replaceChildren(...items.map((text) => make('li', { textContent: text })));
     }
     if (footerStatusEl) {
-      const statusText = (c.footerStatus && c.footerStatus.trim())
-        ? c.footerStatus.trim()
-        : (m.effectiveOpen
-          ? 'SYSTEM STATUS: REGISTRATION ACTIVE · REC STUDENT CHAPTER'
-          : (m.spotsFull
-            ? 'SYSTEM STATUS: ALL SPOTS FILLED · REC STUDENT CHAPTER'
-            : (m.deadlinePassed
-              ? 'SYSTEM STATUS: DEADLINE PASSED · REC STUDENT CHAPTER'
-              : 'SYSTEM STATUS: REGISTRATION CLOSED · REC STUDENT CHAPTER')));
+      // Settings saved before the restyle hold a fixed "SYSTEM STATUS: ..." line. Treat it as automatic.
+      const custom = (c.footerStatus || '').trim();
+      const statusText = custom && !/^SYSTEM STATUS:/i.test(custom) ? custom
+        : m.effectiveOpen ? 'Registration is open.'
+          : m.spotsFull ? 'Every squad place is taken.'
+            : m.deadlinePassed ? 'The registration deadline has passed.'
+              : 'Registration has closed.';
       footerStatusEl.textContent = statusText;
-    }
-    if (footerDotEl) {
-      footerDotEl.classList.toggle('is-closed', !m.effectiveOpen);
     }
   }
 
@@ -182,7 +176,7 @@
         const custom = c.closedMessage && c.closedMessage.trim();
         closedMsg.textContent = custom || (
           m.spotsFull
-            ? 'All spots are filled. Registration has closed.'
+            ? 'Every squad place is taken. Registration has closed.'
             : (m.deadlinePassed ? 'The registration deadline has passed.' : 'Registration has closed.')
         );
       }
@@ -205,8 +199,7 @@
     const sizes = [];
     for (let n = 1; n <= maxTeam; n++) {
       const set = $('#member').content.firstElementChild.cloneNode(true);
-      const num = String(n).padStart(2, '0');
-      $('legend', set).textContent = n === 1 ? `${num} · Squad lead` : `${num} · Member ${n}`;
+      $('legend', set).textContent = n === 1 ? 'Squad lead' : `Member ${n}`;
       if (n === 1) {
         const phone = $('.field', set).cloneNode(true);
         phone.className = 'field';
@@ -320,15 +313,13 @@
     const waUrl = reply && reply.whatsappUrl ? String(reply.whatsappUrl).trim() : '';
     if (waUrl && /^https?:\/\/\S+$/i.test(waUrl)) {
       parts.push(
-        make('div', { className: 'done__actions' },
-          make('a', {
-            className: 'btn done__wa',
-            href: waUrl,
-            target: '_blank',
-            rel: 'noopener noreferrer',
-            textContent: 'Join WhatsApp Group →',
-          })
-        )
+        make('a', {
+          className: 'btn',
+          href: waUrl,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          textContent: 'Join the WhatsApp group',
+        })
       );
     }
     done.replaceChildren(...parts);

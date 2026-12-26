@@ -7,22 +7,22 @@ window.ESCAPE_ROOM = {
 
   open: true,
 
-  date: "31 December 2026 , 8:00AM",
-  venue: "ANEW202 , Admin block",
+  date: "31 December 2026, 8:00 am",
+  venue: "ANEW202, Admin Block",
   fee: "Free",
-  deadline: "10 December 2026 , 6:00pm",
+  deadline: "30 December 2026, 6:00 pm",
   deadlineAt: null,
   prizes: null,
   contact: "ieee.cs@rajalakshmi.edu.in",
 
   minTeam: 2,
   maxTeam: 3,
-  maxSquads: 74,
+  maxSquads: 75,
 
   bannerEnabled: true,
-  bannerText: "Registrations are filling faster Register soon!!!",
+  bannerText: "Registrations are filling fast. Register soon.",
   footerTagline: null,
-  footerStatus: "SYSTEM STATUS: REGISTRATION ACTIVE · REC STUDENT CHAPTER",
+  footerStatus: null, // null = says open, full or closed by itself
   footerBullets: null,
   closedMessage: null,
   confirmMessage: null,

@@ -207,7 +207,7 @@
   }
 
   function formatDate(raw) {
-    if (!raw) return '—';
+    if (!raw) return 'Not recorded';
     const d = new Date(raw);
     if (isNaN(d.getTime())) return String(raw);
     return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -228,11 +228,11 @@
       const err = new Error();
       err.isDiagnostic = true;
       if (/Script function not found/i.test(text)) {
-        err.message = 'Apps Script could not find doPost. Paste apps-script/Code.gs, save it, then click Deploy → Manage deployments → Edit → New version.';
+        err.message = 'Apps Script could not find doPost. Paste apps-script/Code.gs, save it, then use Deploy, Manage deployments, Edit, New version.';
       } else if (/ServiceLogin|accounts\.google\.com|Sign in/i.test(text) || res.status === 401 || res.status === 403) {
         err.message = 'Google asked for sign-in instead of returning JSON. Set "Who has access" to "Anyone" (if your School account restricts this, create the Sheet on a personal @gmail.com account).';
       } else {
-        err.message = `Apps Script returned an unexpected response (HTTP ${res.status}). Click "Test URL in new tab" to inspect it.`;
+        err.message = `Apps Script returned an unexpected response (HTTP ${res.status}). Press Test URL to inspect it.`;
       }
       throw err;
     }
@@ -267,7 +267,7 @@
   $$('[data-status-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
       $('[data-cfg="footerStatus"]').value = btn.dataset.statusPreset;
-      showToast(`Status preset applied: ${btn.textContent}`);
+      showToast(`Status set to ${btn.textContent.toLowerCase()}. Save to publish it.`);
     });
   });
 
@@ -298,7 +298,7 @@
     });
     const sorted = [...depts].sort();
     filterDept.replaceChildren(
-      make('option', { value: '', textContent: 'All depts' }),
+      make('option', { value: '', textContent: 'All departments' }),
       ...sorted.map((d) => make('option', { value: d, textContent: d }))
     );
     if (sorted.includes(current)) filterDept.value = current;
@@ -333,7 +333,7 @@
     if (!list.length) {
       regEmpty.hidden = false;
       if (!state.connected) {
-        regEmpty.textContent = 'Google Sheets is not connected yet. Open Event Details & Site Controls to paste your Apps Script URL.';
+        regEmpty.textContent = 'Google Sheets is not connected yet. Open Event and site to paste your Apps Script URL.';
       } else {
         regEmpty.textContent = state.registrations.length
           ? 'No registrations match the current filters.'
@@ -347,21 +347,22 @@
       const membersUl = make('ul', { className: 'member-list' });
       (r.members || []).forEach((m, i) => {
         const title = make('span', {},
-          make('strong', { textContent: m.name || '—' }),
-          document.createTextNode(m.regno ? ` · ${m.regno}` : ''),
-          i === 0 ? document.createTextNode(' (Lead)') : document.createTextNode('')
+          make('b', { textContent: m.name || 'No name' }),
+          m.regno ? `, ${m.regno}` : '',
+          i === 0 ? ' (lead)' : ''
         );
         const meta = make('span', {
           className: 'member-meta',
-          textContent: [m.email, m.dept, m.year ? `Year ${m.year}` : ''].filter(Boolean).join(' · '),
+          textContent: [m.email, m.dept, m.year ? `Year ${m.year}` : ''].filter(Boolean).join(', '),
         });
         membersUl.append(make('li', {}, title, meta));
       });
 
       const ciBtn = make('button', {
-        className: `checkin-btn${r.checkedIn ? ' is-checked' : ''}`,
+        className: `btn btn--quiet btn--sm checkin-btn${r.checkedIn ? ' is-checked' : ''}`,
         type: 'button',
-        textContent: r.checkedIn ? 'Checked in ✓' : 'Mark in',
+        textContent: r.checkedIn ? 'Checked in' : 'Check in',
+        ariaLabel: r.checkedIn ? `Checked in: ${r.squad}. Press to undo.` : `Check in ${r.squad}`,
       });
       ciBtn.addEventListener('click', () => handleCheckIn(r, ciBtn));
 
@@ -369,25 +370,34 @@
         className: 'btn btn--quiet btn--sm',
         type: 'button',
         textContent: 'Edit',
+        ariaLabel: `Edit ${r.squad}`,
       });
       editBtn.addEventListener('click', () => openEditModal(r));
 
       const delBtn = make('button', {
-        className: 'btn btn--danger',
+        className: 'btn btn--danger btn--sm',
         type: 'button',
         textContent: 'Delete',
+        ariaLabel: `Delete ${r.squad}`,
       });
       delBtn.addEventListener('click', () => handleDelete(r.squad, delBtn));
 
+      // Explicit roles: the phone layout changes display, which would otherwise drop the table semantics.
+      const td = (className, ...kids) => {
+        const el = make('td', { className }, ...kids);
+        el.setAttribute('role', 'cell');
+        return el;
+      };
       const tr = make('tr', {},
-        make('td', { className: 'mono', textContent: formatDate(r.registered) }),
-        make('td', { className: 'squad-name', textContent: r.squad }),
-        make('td', { textContent: String(r.size || (r.members ? r.members.length : 0)) }),
-        make('td', { className: 'mono', textContent: r.phone || '—' }),
-        make('td', {}, membersUl),
-        make('td', {}, ciBtn),
-        make('td', {}, make('div', { className: 'row-actions' }, editBtn, delBtn))
+        td('cell-when', formatDate(r.registered)),
+        td('squad-name', r.squad),
+        td('cell-size', String(r.size || (r.members ? r.members.length : 0))),
+        td('cell-phone nowrap', r.phone || 'No phone'),
+        td('cell-members', membersUl),
+        td('cell-checkin', ciBtn),
+        td('cell-actions', make('div', { className: 'row-actions' }, editBtn, delBtn))
       );
+      tr.setAttribute('role', 'row');
       regBody.append(tr);
     });
   }
@@ -440,7 +450,7 @@
 
   async function refreshData() {
     if (!state.connected || !state.endpoint) {
-      setStatus(regStatus, 'Connect your Apps Script URL in Event Details first.', true);
+      setStatus(regStatus, 'Connect your Apps Script URL under Event and site first.', true);
       return;
     }
     refreshBtn.disabled = true;
@@ -475,8 +485,8 @@
         }
         updateStats();
         renderRegistrations();
-        setStatus(regStatus, `${reg.squad}: ${reg.checkedIn ? 'Checked in' : 'Marked not checked in'}.`);
-        showToast(`${reg.squad}: ${reg.checkedIn ? 'Checked in ✓' : 'Marked pending'}`);
+        setStatus(regStatus, `${reg.squad}: ${reg.checkedIn ? 'Checked in' : 'Not checked in'}.`);
+        showToast(`${reg.squad}: ${reg.checkedIn ? 'Checked in' : 'Not checked in'}`);
       }
     } catch (err) {
       setStatus(regStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the server while updating check-in.', true);
@@ -530,9 +540,10 @@
 
     state.editingMembers.forEach((m, i) => {
       const removeBtn = make('button', {
-        className: 'btn btn--danger',
+        className: 'btn btn--danger btn--sm',
         type: 'button',
         textContent: 'Remove',
+        ariaLabel: `Remove ${i === 0 ? 'squad lead' : `member ${i + 1}`}`,
       });
       removeBtn.hidden = state.editingMembers.length <= minTeam;
       removeBtn.addEventListener('click', () => {
@@ -549,19 +560,20 @@
             )
           : make('input', { type, required: true, ...extra });
         input.dataset.mf = key;
+        input.id = `edit-${key}-${i}`;
         input.value = m[key] || '';
         return make('div', { className: `field${key === 'name' ? ' field--full' : ''}` },
-          make('label', { textContent: label }),
+          make('label', { htmlFor: input.id, textContent: label }),
           input
         );
       };
 
       const card = make('div', { className: 'edit-member' },
         make('div', { className: 'edit-member__head' },
-          make('h4', { textContent: i === 0 ? 'Squad lead' : `Member ${i + 1}` }),
+          make('h3', { textContent: i === 0 ? 'Squad lead' : `Member ${i + 1}` }),
           removeBtn
         ),
-        make('div', { className: 'edit-member__grid' },
+        make('div', { className: 'card-fields' },
           field('Full name', 'name', 'text', { maxLength: 80 }),
           field('Register number', 'regno', 'text', { maxLength: 20 }),
           field('College email', 'email', 'email', { maxLength: 120 }),
@@ -656,7 +668,7 @@
       setStatus(editStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the server while saving.', true);
     }
     editSaveBtn.disabled = false;
-    editSaveBtn.textContent = 'Save Changes';
+    editSaveBtn.textContent = 'Save squad';
   });
 
   // Filtered Email Copy (deduplicated, member-level dept/year matching)
@@ -831,7 +843,7 @@
       return;
     }
     if (!/\/exec(\?.*)?$/.test(url)) {
-      setStatus(connStatus, 'The URL must end in /exec (not /dev or /edit). Copy the Web app URL from Deploy → Manage deployments.', true);
+      setStatus(connStatus, 'The URL must end in /exec (not /dev or /edit). Copy the Web app URL from Deploy, Manage deployments.', true);
       endpointInput.focus();
       return;
     }
@@ -849,19 +861,19 @@
         try { localStorage.setItem(STORAGE_KEY, url); } catch { /* ignore */ }
         applyLoadedData(reply);
         updateConnectionUI();
-        setStatus(connStatus, 'Connected and synced! Click "Copy config.js" and paste into config.js when publishing publicly.');
+        setStatus(connStatus, 'Connected. To connect every visitor too, use Copy config.js and replace the file on the site.');
         setStatus(regStatus, `Loaded ${state.registrations.length} squad${state.registrations.length === 1 ? '' : 's'}.`);
-        showToast('Connected to Google Sheets ✓');
+        showToast('Connected to the Google Sheet');
       }
     } catch (err) {
       if (err && err.isDiagnostic) {
         setStatus(connStatus, err.message, true);
       } else {
-        setStatus(connStatus, 'Blocked by CORS or Google sign-in redirect. Verify "Who has access" is set to "Anyone" (School/College Workspace accounts often restrict "Anyone" — if so, deploy from a personal @gmail.com account). Click "Test URL in new tab" to check.', true);
+        setStatus(connStatus, 'Blocked by CORS or Google sign-in redirect. Verify "Who has access" is set to "Anyone" (School/College Workspace accounts often restrict "Anyone"; if so, deploy from a personal @gmail.com account). Press Test URL to check.', true);
       }
     }
     connectBtn.disabled = false;
-    connectBtn.textContent = 'Connect & Sync';
+    connectBtn.textContent = 'Connect';
   });
 
   disconnectBtn.addEventListener('click', () => {
@@ -1026,12 +1038,12 @@
         fillConfigForm(state.config);
         updateStats();
         setStatus(configStatus, 'Saved. The live registration site now shows these updates.');
-        showToast('All settings saved & synced ✓');
+        showToast('Saved. The live site is updated.');
       }
     } catch (err) {
       setStatus(configStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the server. Check your connection and try again.', true);
     }
     saveConfigBtn.disabled = false;
-    saveConfigBtn.textContent = 'Save All Settings';
+    saveConfigBtn.textContent = 'Save changes';
   });
 })();
