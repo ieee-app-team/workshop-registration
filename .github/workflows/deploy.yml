@@ -1,0 +1,45 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-escape-room-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate syntax and run tests
+        run: |
+          node --check config.js exhibits.js register.js xlsx.js admin.js
+          node --test apps-script/register.test.mjs
+
+      - name: Stage public static files only
+        run: |
+          rm -rf dist && mkdir -p dist
+          cp index.html admin.html tokens.css base.css style.css admin.css config.js exhibits.js register.js xlsx.js admin.js dist/
+          cp -R assets dist/assets
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=escape-room-rec --branch=main
