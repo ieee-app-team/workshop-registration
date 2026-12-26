@@ -73,7 +73,8 @@ function safeEqual(a, b) {
 
 function checkAdmin(key) {
   const expected = getAdminKey();
-  return !!expected && typeof key === 'string' && key.length > 0 && safeEqual(key, expected);
+  if (!expected || expected === 'CHANGE_THIS_PIN') return false;
+  return typeof key === 'string' && key.length > 0 && safeEqual(key, expected);
 }
 
 function defaultConfig() {

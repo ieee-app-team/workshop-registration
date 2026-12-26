@@ -38,6 +38,10 @@
     <p class="muted">Enter your admin PIN to view/edit registrations, toggle event-day check-in, copy filtered emails, export Excel files, and manage the entire site live.</p>
 
     <form class="admin-form" data-login-form novalidate>
+      <div class="field" data-login-endpoint-wrap hidden>
+        <label for="login-endpoint">Apps Script Web App URL</label>
+        <input id="login-endpoint" name="loginEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+      </div>
       <div class="field">
         <label for="admin-pin">Admin PIN / Password</label>
         <input id="admin-pin" name="pin" type="password" placeholder="Enter your admin PIN" autocomplete="current-password" required>
@@ -383,6 +387,6 @@
 
 <script src="config.js"></script>
 <script src="xlsx.js"></script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>

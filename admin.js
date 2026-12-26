@@ -1,10 +1,8 @@
-// Escape Room Admin Panel: PIN-only login, in-panel Apps Script connection, registrations,
+// Escape Room Admin Panel: server-verified login, in-panel Apps Script connection, registrations,
 // edit squad, check-in toggle, filtered email copy, Excel/CSV export, full site controls.
 (() => {
   const STORAGE_KEY = 'escape_room_endpoint';
   const LOCAL_CFG_KEY = 'escape_room_local_config';
-  const EXPECTED_SHA256 = '734583793630ff62d761128d6862b7e844558cfb2bb8e05f1ba052b882eb87d1';
-  const EXPECTED_FNV32 = 'b0efd70f';
 
   const defaultCfg = window.ESCAPE_ROOM || window.CASE404 || {};
   const $ = (s, el = document) => el.querySelector(s);
@@ -20,6 +18,8 @@
   const dashboardSection = $('[data-dashboard]');
   const signOutBtn = $('[data-signout]');
   const loginForm = $('[data-login-form]');
+  const loginEndpointWrap = $('[data-login-endpoint-wrap]');
+  const loginEndpointInput = $('#login-endpoint');
   const pinInput = $('#admin-pin');
   const loginBtn = $('[data-login-btn]');
   const resetEndpointBtn = $('[data-reset-endpoint]');
@@ -154,19 +154,13 @@
     return d.toISOString();
   }
 
-  async function verifyPinLocally(pin) {
-    if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
-      const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-      return hex === EXPECTED_SHA256;
-    }
-    let h = 0x811c9dc5;
-    for (let i = 0; i < pin.length; i++) {
-      h ^= pin.charCodeAt(i);
-      h = Math.imul(h, 0x01000193);
-    }
-    return (h >>> 0).toString(16).padStart(8, '0') === EXPECTED_FNV32;
+  function syncLoginEndpointVisibility() {
+    if (!loginEndpointWrap) return;
+    const saved = getSavedEndpoint();
+    loginEndpointWrap.hidden = !!saved;
+    if (!saved && loginEndpointInput && !loginEndpointInput.value) loginEndpointInput.value = '';
   }
+  syncLoginEndpointVisibility();
 
   let toastTimer = null;
   function showToast(msg, isError = false) {
@@ -756,57 +750,60 @@
   resetEndpointBtn.addEventListener('click', () => {
     try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
     resetEndpointBtn.hidden = true;
-    setStatus(loginStatus, 'Saved URL cleared. Sign in with your PIN to enter the panel and set a new URL.');
+    syncLoginEndpointVisibility();
+    setStatus(loginStatus, 'Saved URL cleared. Paste your Apps Script URL above and sign in with your PIN.');
   });
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const savedEndpoint = getSavedEndpoint();
+    const enteredEndpoint = loginEndpointInput ? loginEndpointInput.value.trim() : '';
+    const endpoint = savedEndpoint || enteredEndpoint;
     const pin = pinInput.value;
+
+    if (!endpoint) {
+      syncLoginEndpointVisibility();
+      setStatus(loginStatus, 'Paste your Apps Script Web App URL (ending in /exec).', true);
+      if (loginEndpointInput) loginEndpointInput.focus();
+      return;
+    }
+    if (!/^https?:\/\/.+\/exec(\?.*)?$/.test(endpoint)) {
+      syncLoginEndpointVisibility();
+      setStatus(loginStatus, 'Enter a valid Apps Script Web App URL ending in /exec.', true);
+      if (loginEndpointInput) loginEndpointInput.focus();
+      return;
+    }
     if (!pin) {
       setStatus(loginStatus, 'Enter your admin PIN.', true);
       pinInput.focus();
       return;
     }
 
-    const endpoint = getSavedEndpoint();
     state.adminKey = pin;
+    state.endpoint = endpoint;
     loginBtn.disabled = true;
     loginBtn.textContent = 'Signing in…';
     resetEndpointBtn.hidden = true;
     setStatus(loginStatus, '');
 
-    if (endpoint) {
-      state.endpoint = endpoint;
-      try {
-        const reply = await apiPost({ action: 'admin_load' }, endpoint);
-        if (!reply.ok) {
-          setStatus(loginStatus, reply.error || 'Wrong admin PIN.', true);
-          state.adminKey = '';
-        } else {
-          state.connected = true;
-          applyLoadedData(reply);
-          enterDashboard();
-          setStatus(regStatus, `Loaded ${state.registrations.length} squad${state.registrations.length === 1 ? '' : 's'}.`);
-        }
-      } catch (err) {
-        setStatus(loginStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the saved Apps Script URL. Check the deployment or reset the saved URL.', true);
-        if (!defaultCfg.endpoint) resetEndpointBtn.hidden = false;
-        state.adminKey = '';
-      }
-    } else {
-      const ok = await verifyPinLocally(pin);
-      if (!ok) {
-        setStatus(loginStatus, 'Wrong admin PIN.', true);
+    try {
+      const reply = await apiPost({ action: 'admin_load' }, endpoint);
+      if (!reply.ok) {
+        setStatus(loginStatus, reply.error || 'Wrong admin PIN.', true);
         state.adminKey = '';
       } else {
-        state.endpoint = '';
-        state.connected = false;
-        state.config = loadLocalConfig();
-        state.header = [];
-        state.registrations = [];
+        state.connected = true;
+        if (!savedEndpoint && enteredEndpoint) {
+          try { localStorage.setItem(STORAGE_KEY, enteredEndpoint); } catch { /* ignore */ }
+        }
+        applyLoadedData(reply);
         enterDashboard();
-        setStatus(regStatus, 'Signed in locally. Open Event Details & Site Controls to connect your Google Sheet.');
+        setStatus(regStatus, `Loaded ${state.registrations.length} squad${state.registrations.length === 1 ? '' : 's'}.`);
       }
+    } catch (err) {
+      setStatus(loginStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the Apps Script URL. Check the deployment or reset the saved URL.', true);
+      if (!defaultCfg.endpoint) resetEndpointBtn.hidden = false;
+      state.adminKey = '';
     }
 
     loginBtn.disabled = false;

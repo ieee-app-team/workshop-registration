@@ -439,3 +439,18 @@ test('xlsx.js produces a valid ZIP/XLSX binary and safe CSV', () => {
   assert.ok(csv.includes('+91 98765 43210'));
   assert.ok(csv.includes("'=cmd|\"\"/c calc\"\"!A0"));
 });
+
+test('security: Code.gs fails closed on default placeholder ADMIN_KEY and admin.js holds no auth hashes', () => {
+  const defaultApp = loadApp(source, {});
+  assert.equal(defaultApp.post({ action: 'admin_load', adminKey: 'CHANGE_THIS_PIN' }).ok, false);
+  assert.equal(defaultApp.post({ action: 'admin_load', adminKey: '' }).ok, false);
+
+  const securedApp = loadApp(source, { ADMIN_KEY: 'REC-ER-TestRotatedKey' });
+  assert.equal(securedApp.post({ action: 'admin_load', adminKey: 'CHANGE_THIS_PIN' }).ok, false);
+  assert.equal(securedApp.post({ action: 'admin_load', adminKey: 'REC-ER-TestRotatedKey' }).ok, true);
+
+  const adminSrc = readFileSync(new URL('../admin.js', import.meta.url), 'utf8');
+  assert.equal(adminSrc.includes('EXPECTED_SHA256'), false);
+  assert.equal(adminSrc.includes('EXPECTED_FNV32'), false);
+  assert.equal(adminSrc.includes('verifyPinLocally'), false);
+});
