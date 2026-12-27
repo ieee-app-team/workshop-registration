@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room: The Broken App</title>
-<meta name="description" content="A 90-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of up to three. No AI, no installs. Register your squad.">
+<meta name="description" content="A 90-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of up to three. Nothing to install. Register your squad.">
 <meta name="theme-color" content="#0D0D12">
 <meta property="og:title" content="Escape Room: The Broken App">
 <meta property="og:description" content="The app is broken and the intern has vanished. Bring a squad and debug your way out.">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
       <img src="assets/rec-logo.png?v=2" alt="Rajalakshmi Engineering College" width="800" height="306">
       <img src="assets/ieee-cs-logo.png" alt="IEEE Computer Society, REC Student Chapter" width="800" height="290">
     </a>
-    <div class="tray" role="img" data-tray aria-label="Case code: 0 of 5 letters found"></div>
+    <div class="tray" role="img" data-tray aria-label="Case code: 0 of 3 letters found"></div>
     <a class="btn" href="#register" aria-label="Register your squad">Register</a>
   </div>
 </header>
@@ -58,44 +58,7 @@
     </div>
   </section>
 
-  <section class="story exhibit" id="exhibit-b">
-    <div class="container story__in">
-      <div class="story__text">
-        <h2>M. Vance pushed to production and disappeared</h2>
-        <p class="lead">The Campus Fest App goes live in two hours. Its buttons are dead, its screens are crashing, and your squad is the emergency crew.</p>
-        <div data-patch="B"></div>
-      </div>
-      <div class="phone on-light" data-slot="simulator">
-        <div class="phone__screen">
-          <p class="phone__title">Campus Fest</p>
-          <ul class="phone__list">
-            <li><b>Opening night</b><span>Main stage</span></li>
-            <li><b>Robo race</b><span>Quadrangle</span></li>
-            <li><b>Open mic</b><span>Food court</span></li>
-          </ul>
-          <div class="phone__pass" data-pass hidden><b>Admit one</b><span>Campus Fest pass, sample</span></div>
-          <button class="phone__btn" type="button" data-dead>Get my pass</button>
-          <p class="phone__log" role="status" data-taps>Taps received: 0</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="time exhibit on-light" id="exhibit-c">
-    <div class="container">
-      <div class="split">
-        <h2>Ninety minutes, briefing to verdict</h2>
-        <div data-patch="C"></div>
-      </div>
-      <ol class="phases" data-phases>
-        <li style="--m:15"><time>0:00</time><h3>Briefing</h3><p>Check in, hear the story, learn the rules.</p></li>
-        <li style="--m:60"><time>0:15</time><h3>The bug hunt</h3><p>Fix Exhibits A to E in order. Each one opens the next and gives up a letter, live on the projected leaderboard.</p></li>
-        <li style="--m:15"><time>1:15</time><h3>Autopsy</h3><p>The trickiest bugs explained, then the podium.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="clues exhibit" id="exhibit-d">
+  <section class="clues exhibit" id="exhibit-b">
     <div class="container clues__in">
       <div class="clues__count" role="img" aria-label="Three clue tokens per squad"><span data-count>3</span></div>
       <div>
@@ -110,24 +73,24 @@
           </tbody>
         </table>
         <p class="clues__tie">Tied squads are split by tokens left over.</p>
-        <div data-patch="D"></div>
+        <div data-patch="B"></div>
       </div>
     </div>
   </section>
 
-  <section class="rules exhibit on-signal" id="exhibit-e">
+  <section class="rules exhibit on-signal" id="exhibit-c">
     <div class="container">
-      <h2 class="oath"><span><span class="cut">No</span> AI.</span> <span><span class="cut">No</span> shortcuts.</span> <span class="oath__end">Just you vs. the system.</span></h2>
+      <h2 class="oath"><span><span class="cut">No</span> installs.</span> <span><span class="cut">No</span> shortcuts.</span> <span class="oath__end">Just you vs. the system.</span></h2>
       <div class="split">
-        <p class="lead">ChatGPT, Gemini, Copilot and Claude stay out of the room. Screens are recorded and monitored while you play.</p>
-        <div data-patch="E"></div>
+        <p class="lead">Bring one laptop with Chrome and your squad. Screens are recorded and monitored while you play.</p>
+        <div data-patch="C"></div>
       </div>
     </div>
   </section>
 
   <section class="code" id="code">
     <div class="container">
-      <h2>Five fixes spell the case code</h2>
+      <h2>Three fixes spell the case code</h2>
       <ol class="slots" data-slots></ol>
       <p class="lead code__note" role="status" data-code-note>Every exhibit on this page has one real bug. Fix the line, take the letter.</p>
     </div>
@@ -137,7 +100,7 @@
     <div class="container reg__in">
       <div class="reg__facts">
         <h2>Register your squad</h2>
-        <p class="lead">This form is the one thing Vance never touched. Every field is required, and only @rajalakshmi.edu.in emails work.</p>
+        <p class="lead">This form is the one thing the intern never touched. Every field is required, and only @rajalakshmi.edu.in emails work.</p>
         <p class="spots" data-spots hidden></p>
         <dl class="facts" data-facts>
           <div><dt>Bring</dt><dd>One laptop with Chrome. Nothing to install.</dd></div>
@@ -159,7 +122,7 @@
           </div>
           <div data-members></div>
           <div class="field">
-            <label class="check"><input type="checkbox" name="consent" required><span>We will play without AI tools, and we agree to our screens being recorded during the event.</span></label>
+            <label class="check"><input type="checkbox" name="consent" required><span>We agree to our screens being recorded during the event.</span></label>
             <p class="field__help" id="consent-help"></p>
           </div>
           <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
@@ -193,10 +156,8 @@
       <nav aria-labelledby="foot-explore">
         <h3 id="foot-explore">Explore</h3>
         <ul>
-          <li><a href="#exhibit-b">The story</a></li>
-          <li><a href="#exhibit-c">The schedule</a></li>
-          <li><a href="#exhibit-d">Clue tokens</a></li>
-          <li><a href="#exhibit-e">The rules</a></li>
+          <li><a href="#exhibit-b">Clue tokens</a></li>
+          <li><a href="#exhibit-c">The rules</a></li>
           <li><a href="#code">The case code</a></li>
         </ul>
       </nav>
@@ -206,7 +167,6 @@
           <li>90 minutes, 60 of them on the clock</li>
           <li>Squads of 2 or 3, any department</li>
           <li>One laptop with Chrome</li>
-          <li>No AI tools</li>
           <li>An e-certificate each</li>
         </ul>
       </div>
@@ -231,7 +191,7 @@
 </template>
 
 <script src="config.js"></script>
-<script src="exhibits.js?v=2"></script>
-<script src="register.js?v=6"></script>
+<script src="exhibits.js?v=3"></script>
+<script src="register.js?v=7"></script>
 </body>
 </html>

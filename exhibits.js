@@ -1,31 +1,23 @@
-// The playable half of the page: five sabotaged lines, five letters.
+// The playable half of the page: three sabotaged lines, three letters.
 const EXHIBITS = {
   A: {
-    letter: 'V', file: 'headline.css', before: 'h1 { font-stretch: ', bug: 'chaos', after: '; }', answers: ['normal', '100%'], result: 'The headline is whole again.',
+    letter: 'F', file: 'headline.css', before: 'h1 { font-stretch: ', bug: 'chaos', after: '; }', answers: ['normal', '100%'], result: 'The headline is whole again.',
     clues: ['headline.css, the font-stretch value.', 'The browser has no width called chaos, so every letter picks its own.', 'The everyday value is normal. Type it in.'],
   },
   B: {
-    letter: 'A', file: 'PassScreen.jsx', before: '<Button ', bug: 'onPres', after: '={getPass} />', answers: ['onPress'], result: 'The button works and the pass is out.',
-    clues: ['PassScreen.jsx, the name before the equals sign.', 'The button listens for a press. Nobody is calling it by its full name.', 'React Native spells it onPress, with two s.'],
-  },
-  C: {
-    letter: 'N', file: 'schedule.js', before: 'phases.sort((a, b) => ', bug: 'b - a', after: ')', answers: ['a-b'], result: 'The schedule now runs from briefing to autopsy.',
-    clues: ['schedule.js, inside the sort.', 'The subtraction decides the direction. This one runs latest first.', 'Swap the two letters: a - b.'],
-  },
-  D: {
-    letter: 'C', file: 'ClueBank.jsx', before: 'const [tokens, setTokens] = useState(', bug: '0', after: ')', answers: ['3'], result: 'The clue bank holds 3 tokens.',
+    letter: 'I', file: 'ClueBank.jsx', before: 'const [tokens, setTokens] = useState(', bug: '0', after: ')', answers: ['3'], result: 'The clue bank holds 3 tokens.',
     clues: ['ClueBank.jsx, the starting state.', 'State begins at whatever useState is given. This squad starts broke.', 'Every squad starts with 3.'],
   },
-  E: {
-    letter: 'E', file: 'rules.js', before: 'const aiAllowed = ', bug: 'true', after: ';', answers: ['false'], result: 'The rule reads No AI again.',
-    clues: ['rules.js, the value of aiAllowed.', 'One word decides whether chatbots get in. Read the rule, then the code.', 'The opposite of true is false.'],
+  C: {
+    letter: 'X', file: 'rules.js', before: 'const needsInstall = ', bug: 'true', after: ';', answers: ['false'], result: 'The rule reads No installs again.',
+    clues: ['rules.js, the value of needsInstall.', 'One word decides whether squads must install anything. Chrome is all they need.', 'The opposite of true is false.'],
   },
 };
 const CLUES = [['Forensics', 0], ['Witness', 1], ['Tip-Off', 2]];
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
-// Five exhibits share the same buttons, so each one says its exhibit to a screen reader.
+// The exhibits share the same buttons, so each one says its exhibit to a screen reader.
 const label = (btn, text, key) => btn.replaceChildren(text, make('span', { className: 'visually-hidden', textContent: `, Exhibit ${key}` }));
 const solved = new Set();
 let tokens = 3;
@@ -46,24 +38,16 @@ function drawCode() {
   const keys = Object.keys(EXHIBITS);
   const got = (k) => solved.has(k);
   $('[data-tray]').replaceChildren(...keys.map((k) => make('span', { textContent: got(k) ? EXHIBITS[k].letter : '?', className: got(k) ? 'is-found' : '' })));
-  $('[data-tray]').setAttribute('aria-label', `Case code: ${solved.size} of 5 letters found`);
+  $('[data-tray]').setAttribute('aria-label', `Case code: ${solved.size} of ${keys.length} letters found`);
   $('[data-slots]').replaceChildren(...keys.map((k) => make('li', {}, got(k)
     ? make('span', { className: 'slot is-found', textContent: EXHIBITS[k].letter })
     : make('a', { className: 'slot', href: `#exhibit-${k.toLowerCase()}`, ariaLabel: `Exhibit ${k}, not fixed yet`, textContent: '?' }, make('span', { textContent: `Exhibit ${k}` })))));
-  if (solved.size === 5) $('[data-code-note]').textContent = 'VANCE. The intern signed the sabotage. That was the warm-up: the real case has five new screens and a clock.';
-  else if (solved.size) $('[data-code-note]').textContent = `${solved.size} of 5 found. The red slots take you to the bugs you have left.`;
+  if (solved.size === keys.length) $('[data-code-note]').textContent = 'That spells FIX, and the page works again. This was the warm-up: the real case has five new screens and a clock.';
+  else if (solved.size) $('[data-code-note]').textContent = `${solved.size} of ${keys.length} found. The red slots take you to the bugs you have left.`;
 }
 
 const onFix = {
-  B: () => { $('[data-pass]').hidden = false; $('[data-taps]').textContent = 'Pass issued'; },
-  C: () => {
-    const list = $('[data-phases]');
-    const sort = () => list.append(...$$('li', list).reverse());
-    // Scoped to the list where the browser can, so the rest of the page stays clickable.
-    const stage = [list, document].find((s) => s.startViewTransition);
-    if (stage && !matchMedia('(prefers-reduced-motion: reduce)').matches) stage.startViewTransition(sort); else sort();
-  },
-  D: () => { $('[data-count]').textContent = 3; },
+  B: () => { $('[data-count]').textContent = 3; },
 };
 
 function buildPatch(host) {
@@ -114,9 +98,6 @@ function buildPatch(host) {
 }
 
 // Break the page. Without script none of this runs and everything reads correctly.
-$('[data-phases]').append(...$$('[data-phases] > li').reverse());
 $$('[data-patch]').forEach(buildPatch);
 $('[data-count]').textContent = 0;
 drawCode();
-let taps = 0;
-$('[data-dead]').onclick = () => { taps++; $('[data-taps]').textContent = solved.has('B') ? 'Pass issued' : `You tapped ${taps} ${taps > 1 ? 'times' : 'time'}. Taps received: 0`; };

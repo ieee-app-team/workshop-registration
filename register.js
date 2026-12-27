@@ -265,7 +265,7 @@
   }
 
   // Checks: on leaving a field, then as it is corrected.
-  const EMPTY = { squad: 'Give your squad a name.', name: 'Enter their full name, as it should appear on the certificate.', regno: 'Enter the college register number.', email: 'Enter their @rajalakshmi.edu.in college email. The certificate goes there.', phone: 'Enter a phone number the organisers can call.', dept: 'Enter the department.', year: 'Choose a year.', consent: 'Tick this to register. The event is AI-free and recorded.' };
+  const EMPTY = { squad: 'Give your squad a name.', name: 'Enter their full name, as it should appear on the certificate.', regno: 'Enter the college register number.', email: 'Enter their @rajalakshmi.edu.in college email. The certificate goes there.', phone: 'Enter a phone number the organisers can call.', dept: 'Enter the department.', year: 'Choose a year.', consent: 'Tick this to register. Screens are recorded during the event.' };
   const kind = (el) => el.dataset.f || el.name;
   function problem(el) {
     const v = el.type === 'checkbox' ? (el.checked ? 'yes' : '') : el.value.trim();

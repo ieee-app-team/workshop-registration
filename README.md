@@ -1,6 +1,6 @@
 # Escape Room registration site
 
-The registration page (`index.html`) with five debugging puzzles, an organisers' page (`admin.html`), and a Google Sheet that stores everything through `apps-script/Code.gs`. No build step.
+The registration page (`index.html`) with three debugging puzzles, an organisers' page (`admin.html`), and a Google Sheet that stores everything through `apps-script/Code.gs`. No build step.
 
 ## Publishing
 Pushing to `main` runs the tests and publishes to Cloudflare Pages (`.github/workflows/deploy.yml`). Work on another branch until a change is ready for students to see.
@@ -27,8 +27,8 @@ Open `/admin.html` on the site and sign in with the PIN. The public site does no
 Saved changes show on the live site straight away and override `config.js`, which is only the fallback.
 The deadline text does not close the form. Set "Close automatically at" for that.
 
-## Answers to the five exhibits
-A `normal`, B `onPress`, C `a - b`, D `3`, E `false`. The letters spell VANCE.
+## Answers to the three exhibits
+A `normal`, B `3`, C `false`. The letters spell FIX.
 
 ## Test
     node --test apps-script/register.test.mjs
