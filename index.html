@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escape Room: The Broken App</title>
-<meta name="description" content="A 90-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of up to three. Nothing to install. Register your squad.">
+<meta name="description" content="A 120-minute debugging escape room from the IEEE Computer Society App Development Team. Squads of three. Nothing to install. Register your squad.">
 <meta name="theme-color" content="#0D0D12">
 <meta property="og:title" content="Escape Room: The Broken App">
 <meta property="og:description" content="The app is broken and the intern has vanished. Bring a squad and debug your way out.">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -27,7 +27,7 @@
       <img src="assets/ieee-cs-logo.png" alt="IEEE Computer Society, REC Student Chapter" width="800" height="290">
     </a>
     <div class="tray" role="img" data-tray aria-label="Case code: 0 of 3 letters found"></div>
-    <a class="btn" href="#register" aria-label="Register your squad">Register</a>
+    <a class="btn" href="#register" data-skip>Register</a>
   </div>
 </header>
 
@@ -46,7 +46,7 @@
       </h1>
       <div class="hero__foot">
         <div class="hero__pitch">
-          <p class="lead">The app is broken. The intern vanished. You get 90 minutes, 60 of them on the clock.</p>
+          <p class="lead">The app is broken. The intern vanished. The whole event runs 120 minutes.</p>
           <p class="when" data-when hidden></p>
           <div class="hero__go">
             <a class="btn" href="#register">Register your squad</a>
@@ -82,7 +82,7 @@
     <div class="container">
       <h2 class="oath"><span><span class="cut">No</span> installs.</span> <span><span class="cut">No</span> shortcuts.</span> <span class="oath__end">Just you vs. the system.</span></h2>
       <div class="split">
-        <p class="lead">Bring one laptop with Chrome and your squad. Screens are recorded and monitored while you play.</p>
+        <p class="lead">Bring your squad of three and one laptop with Chrome. That is all you need.</p>
         <div data-patch="C"></div>
       </div>
     </div>
@@ -103,6 +103,7 @@
         <p class="lead">This form is the one thing the intern never touched. Every field is required, and only @rajalakshmi.edu.in emails work.</p>
         <p class="spots" data-spots hidden></p>
         <dl class="facts" data-facts>
+          <div><dt>Duration</dt><dd>120 minutes in total</dd></div>
           <div><dt>Bring</dt><dd>One laptop with Chrome. Nothing to install.</dd></div>
           <div><dt>Know</dt><dd>Basic programming. Any department, any year.</dd></div>
           <div><dt>Leave with</dt><dd>An e-certificate each.</dd></div>
@@ -121,10 +122,6 @@
             <fieldset class="seg"><legend>Squad size</legend><div data-sizes></div></fieldset>
           </div>
           <div data-members></div>
-          <div class="field">
-            <label class="check"><input type="checkbox" name="consent" required><span>We agree to our screens being recorded during the event.</span></label>
-            <p class="field__help" id="consent-help"></p>
-          </div>
           <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn--wide" type="submit">Register squad</button>
           <p class="form__status" role="status" data-status></p>
@@ -164,8 +161,8 @@
       <div>
         <h3>Format</h3>
         <ul data-footer-bullets>
-          <li>90 minutes, 60 of them on the clock</li>
-          <li>Squads of 2 or 3, any department</li>
+          <li>120 minutes in total</li>
+          <li>Squads of 3, any department</li>
           <li>One laptop with Chrome</li>
           <li>An e-certificate each</li>
         </ul>
@@ -190,8 +187,8 @@
   </fieldset>
 </template>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="exhibits.js?v=3"></script>
-<script src="register.js?v=7"></script>
+<script src="register.js?v=8"></script>
 </body>
 </html>

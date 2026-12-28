@@ -234,6 +234,7 @@
       return [r, make('label', { htmlFor: r.id, textContent: n === 1 ? 'Solo' : `${n} members` })];
     }));
     setSize(maxTeam);
+    sizesHost.closest('fieldset').hidden = sizes.length === 1; // one size leaves nothing to choose
     // Firefox and Safari call an empty required field invalid from the start unless told otherwise.
     $$('[required]', form).forEach((el) => el.setAttribute('aria-invalid', 'false'));
   }
@@ -251,6 +252,16 @@
 
   renderAll();
 
+  // Past the first screen and not yet at the form, the header button offers the way out of the puzzles.
+  const skip = $('[data-skip]');
+  const reached = new Set();
+  // The watched area runs from far above the page to mid-screen, so a section stays "reached" however fast you scroll.
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((e) => reached[e.isIntersecting ? 'add' : 'delete'](e.target.id));
+    skip.textContent = reached.has('exhibit-b') && !reached.has('register') ? 'Skip to register' : 'Register';
+  }, { rootMargin: '99999px 0px -50% 0px' });
+  ['#exhibit-b', '#register'].forEach((s) => watch.observe($(s)));
+
   // If connected to Apps Script, refresh live event details edited from admin.html.
   if (cfg.endpoint) {
     const sep = cfg.endpoint.includes('?') ? '&' : '?';
@@ -265,10 +276,10 @@
   }
 
   // Checks: on leaving a field, then as it is corrected.
-  const EMPTY = { squad: 'Give your squad a name.', name: 'Enter their full name, as it should appear on the certificate.', regno: 'Enter the college register number.', email: 'Enter their @rajalakshmi.edu.in college email. The certificate goes there.', phone: 'Enter a phone number the organisers can call.', dept: 'Enter the department.', year: 'Choose a year.', consent: 'Tick this to register. Screens are recorded during the event.' };
+  const EMPTY = { squad: 'Give your squad a name.', name: 'Enter their full name, as it should appear on the certificate.', regno: 'Enter the college register number.', email: 'Enter their @rajalakshmi.edu.in college email. The certificate goes there.', phone: 'Enter a phone number the organisers can call.', dept: 'Enter the department.', year: 'Choose a year.' };
   const kind = (el) => el.dataset.f || el.name;
   function problem(el) {
-    const v = el.type === 'checkbox' ? (el.checked ? 'yes' : '') : el.value.trim();
+    const v = el.value.trim();
     const k = kind(el);
     if (!v) return EMPTY[k];
     if (k === 'email') {
@@ -294,7 +305,7 @@
     if (msg && h) el.setAttribute('aria-describedby', h.id); else el.removeAttribute('aria-describedby');
     return !msg;
   }
-  form.addEventListener('focusout', (e) => { if (e.target.required && e.target.value.trim() && e.target.type !== 'checkbox') show(e.target); });
+  form.addEventListener('focusout', (e) => { if (e.target.required && e.target.value.trim()) show(e.target); });
   const clearOnFix = (e) => { if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') show(e.target); };
   form.addEventListener('input', clearOnFix);
   form.addEventListener('change', clearOnFix);
@@ -349,6 +360,8 @@
     const size = Number(form.elements.size.value);
     const data = {
       action: 'register',
+      // Code.gs refuses entries without `consent`. Nobody is asked here and the Sheet does not store it:
+      // permission to record screens is collected at the event.
       squad: v('squad'), consent: true, website: form.elements.website.value,
       members: Array.from({ length: size }, (_, i) => Object.fromEntries(
         ['name', 'regno', 'email', 'dept', 'year', ...(i ? [] : ['phone'])].map((f) => [f, v(`m${i + 1}_${f}`)]))),
