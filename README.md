@@ -1,6 +1,6 @@
 # Escape Room registration site
 
-The registration page (`index.html`) with three debugging puzzles, an organisers' page (`admin.html`), and a Google Sheet that stores everything through `apps-script/Code.gs`. No build step.
+The registration page (`index.html`) with three debugging puzzles, a private organisers' page, and a Google Sheet that stores everything through `apps-script/Code.gs`. No build step.
 
 ## Publishing
 Pushing to `main` runs the tests and publishes to Cloudflare Pages (`.github/workflows/deploy.yml`). Work on another branch until a change is ready for students to see.
@@ -13,13 +13,13 @@ The workflow needs two repository secrets, under Settings, Secrets and variables
 3. Project Settings, Script Properties: add `ADMIN_KEY` with a long PIN of your own. Never write it in the code, because this repository is public. Admin sign-in stays blocked until it is set.
 4. Deploy, New deployment, Web app. Execute as: **Me**. Who has access: **Anyone**.
 5. Copy the URL ending in `/exec` into `endpoint` in `config.js`.
-6. Register one test squad, then register it again: the second must be refused. Delete the test squad from `admin.html`.
+6. Register one test squad, then register it again: the second must be refused. Delete the test squad from the organiser panel.
 
 After changing `Code.gs`, use Manage deployments, Edit, New version. The URL stays the same.
 The Sheet holds students' phone numbers and emails, so share it only with the organisers.
 
-## Run the event from `admin.html`
-Open `/admin.html` on the site and sign in with the PIN. The public site does not link to it.
+## Run the event from the organiser panel
+Open the private organiser panel route on the site and sign in with the PIN. The public site does not link to it.
 
 - **Registrations:** search, filter, check in, edit or delete squads, copy emails, download Excel or CSV.
 - **Event and site:** date, venue, places, closing time, announcement, messages, WhatsApp link and footer.

@@ -5,14 +5,14 @@ const ADMIN_KEY = 'CHANGE_THIS_PIN';
 // Only accept college emails from this domain (set to '' to allow any domain).
 const ALLOWED_EMAIL_DOMAIN = 'rajalakshmi.edu.in';
 
-// Defaults (used until edited from admin.html and saved to the "Config" tab).
+// Defaults (used until edited from the organiser panel and saved to the "Config" tab).
 const OPEN = true;          // false closes registration
 const MAX_SQUADS = null;    // a number, once the capacity is decided
 const MIN_TEAM = 2;         // keep these two defaults the same as in config.js
 const MAX_TEAM = 3;
 
 const TAB = 'Registrations'; // made on the first entry; other tabs are left alone
-const CONFIG_TAB = 'Config'; // stores live event details edited from admin.html
+const CONFIG_TAB = 'Config'; // stores live event details edited from the organiser panel
 const FIELDS = ['name', 'regno', 'email', 'dept', 'year'];
 const CHECKED_IN_LABEL = 'Checked In';
 

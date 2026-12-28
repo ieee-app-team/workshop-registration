@@ -34,7 +34,7 @@ jobs:
       - name: Stage public static files only
         run: |
           rm -rf dist && mkdir -p dist
-          cp index.html admin.html tokens.css base.css style.css admin.css config.js exhibits.js register.js xlsx.js admin.js _headers dist/
+          cp index.html Nervagam-ieeecs.html _redirects tokens.css base.css style.css admin.css config.js exhibits.js register.js xlsx.js admin.js _headers dist/
           cp -R assets dist/assets
 
       - name: Deploy to Cloudflare Pages

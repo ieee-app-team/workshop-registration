@@ -1,7 +1,7 @@
 // The working half of the page: event details from config.js (plus live Config tab), then the squad form.
 (() => {
   const cfg = { ...(window.ESCAPE_ROOM || window.CASE404 || {}) };
-  // Pick up Apps Script URL or preview event details saved from admin.html in this browser.
+  // Pick up Apps Script URL or preview event details saved from the organiser panel in this browser.
   if (!cfg.endpoint) {
     try {
       const savedUrl = localStorage.getItem('escape_room_endpoint');
@@ -262,7 +262,7 @@
   }, { rootMargin: '99999px 0px -50% 0px' });
   ['#exhibit-b', '#register'].forEach((s) => watch.observe($(s)));
 
-  // If connected to Apps Script, refresh live event details edited from admin.html.
+  // If connected to Apps Script, refresh live event details edited from the organiser panel.
   if (cfg.endpoint) {
     const sep = cfg.endpoint.includes('?') ? '&' : '?';
     fetch(`${cfg.endpoint}${sep}action=config`, { method: 'GET', signal: AbortSignal.timeout(10000) })

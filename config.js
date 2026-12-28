@@ -1,5 +1,5 @@
 // Default event details and backend endpoint.
-// Once `endpoint` is set, organisers can edit these details live from admin.html
+// Once `endpoint` is set, organisers can edit these details live from the organiser panel
 // (stored in the Google Sheet "Config" tab). Values here act as defaults/fallback.
 // Leave a value as null and the site shows it as "to be announced".
 window.ESCAPE_ROOM = {
