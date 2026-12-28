@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-26T17:13:43.252Z",
         "reason": "Claude: false positive, measured in Chrome at 1440 and 375px: 13px or more above and below; the zero left inset is the page gutter, on ruled rows with no side border"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "Nervagam-ieeecs.html"
+        ],
+        "createdAt": "2026-12-28T10:19:52.722Z",
+        "reason": "Claude: false positive, same page as admin.html before its rename, styles unchanged; measured in Chrome at 1440 and 375px: 13px or more above and below; the zero left inset is the page gutter, on ruled rows with no side border"
       }
     ]
   }

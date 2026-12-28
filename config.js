@@ -15,7 +15,7 @@ window.ESCAPE_ROOM = {
   prizes: null,
   contact: "ieee.cs@rajalakshmi.edu.in",
 
-  minTeam: 3,
+  minTeam: 2,
   maxTeam: 3,
   maxSquads: 75,
 
