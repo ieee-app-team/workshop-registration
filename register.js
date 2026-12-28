@@ -123,7 +123,7 @@
 
   function renderSpots(c, m) {
     const cap = Number(c.maxSquads);
-    const hasSpots = cap > 0 && m.spotsLeft != null && !isNaN(m.spotsLeft);
+    const hasSpots = c.showSpots !== false && cap > 0 && m.spotsLeft != null && !isNaN(m.spotsLeft);
     spotsEls.forEach((el) => {
       if (!hasSpots) {
         el.hidden = true;
@@ -138,7 +138,7 @@
         el.textContent = 'Only 1 squad place left';
         el.classList.add('spots--low');
       } else {
-        el.textContent = `${m.spotsLeft} squad places left`;
+        el.replaceChildren(make('b', { textContent: m.spotsLeft }), ' squad places left');
         if (m.spotsLeft <= 5) el.classList.add('spots--low');
       }
     });

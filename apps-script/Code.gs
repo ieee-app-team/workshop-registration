@@ -28,6 +28,7 @@ const CONFIG_KEYS = [
   'minTeam',
   'maxTeam',
   'maxSquads',
+  'showSpots',
   'bannerEnabled',
   'bannerText',
   'footerTagline',
@@ -38,7 +39,7 @@ const CONFIG_KEYS = [
   'whatsappUrl',
 ];
 
-const BOOL_CONFIG_KEYS = ['open', 'bannerEnabled'];
+const BOOL_CONFIG_KEYS = ['open', 'showSpots', 'bannerEnabled'];
 const STRING_CONFIG_KEYS = [
   'date',
   'venue',
@@ -90,6 +91,7 @@ function defaultConfig() {
     minTeam: MIN_TEAM,
     maxTeam: MAX_TEAM,
     maxSquads: MAX_SQUADS,
+    showSpots: true,
     bannerEnabled: false,
     bannerText: null,
     footerTagline: null,
@@ -144,6 +146,7 @@ function writeConfig(book, incoming) {
   if (!incoming || typeof incoming !== 'object') return { error: 'Invalid event details.' };
   const next = defaultConfig();
   next.open = incoming.open === true || String(incoming.open).toLowerCase() === 'true';
+  next.showSpots = incoming.showSpots == null || String(incoming.showSpots).toLowerCase() === 'true'; // shown unless switched off
   next.bannerEnabled = incoming.bannerEnabled === true || String(incoming.bannerEnabled).toLowerCase() === 'true';
 
   const minT = parseInt(incoming.minTeam, 10);

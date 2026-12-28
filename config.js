@@ -17,7 +17,8 @@ window.ESCAPE_ROOM = {
 
   minTeam: 2,
   maxTeam: 3,
-  maxSquads: 75,
+  maxSquads: 50,
+  showSpots: true, // false hides "50 squad places left"; the limit still applies
 
   bannerEnabled: true,
   bannerText: "Registrations are filling fast. Register soon.",

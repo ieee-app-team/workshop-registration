@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Sometype+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body>
@@ -210,6 +210,17 @@
           <section class="setting">
             <h2>Places and closing</h2>
 
+            <label class="switch-row">
+              <span class="switch-row__text">
+                <strong>Show places left</strong>
+                <small>Hiding it does not change the limit</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" name="showSpots" data-cfg="showSpots">
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+              </span>
+            </label>
+
             <div class="card-fields">
               <div class="field">
                 <label for="cfg-min">Min team size</label>
@@ -220,7 +231,7 @@
                 <input id="cfg-max" name="maxTeam" type="number" min="1" max="6" required data-cfg="maxTeam">
               </div>
               <div class="field field--full">
-                <label for="cfg-cap">Most squads (the site shows places left)</label>
+                <label for="cfg-cap">Most squads</label>
                 <input id="cfg-cap" name="maxSquads" type="number" min="1" max="10000" placeholder="Leave blank for unlimited" data-cfg="maxSquads">
               </div>
               <div class="field field--full">
@@ -343,8 +354,8 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="xlsx.js"></script>
-<script src="admin.js?v=6"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>

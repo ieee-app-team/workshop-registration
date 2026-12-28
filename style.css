@@ -63,8 +63,11 @@ body:has(.announce:not([hidden])) { --notice: 45px; }
 .hero__pitch { display: grid; gap: var(--space-lg); justify-items: start; }
 .hero__pitch .lead { max-width: 34ch; font-weight: 600; text-wrap: balance; }
 .hero__go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
-.spots { font-weight: 600; font-variant-numeric: tabular-nums; }
-.on-light .spots--low, .on-light .spots--full { color: var(--color-error); }
+/* places left: marked like a highlighter, square so it never reads as a button */
+.spots { width: fit-content; padding: var(--space-2xs) var(--space-sm); background: var(--ghost); color: var(--midnight); font-weight: 600; font-variant-numeric: tabular-nums; }
+.spots b { font-size: var(--text-xl); font-weight: 900; line-height: 1.2; }
+.on-light .spots { background: var(--midnight); color: var(--ghost); }
+.on-light .spots--low, .on-light .spots--full { background: var(--red); color: var(--midnight); }
 @keyframes tear { 0%, 30% { transform: none; } 31%, 45% { transform: translateX(0.5em); } 46%, 60% { transform: translateX(-0.22em); } 61%, 80% { transform: translateX(0.32em); } }
 .crash__half--low { animation: tear 900ms steps(1) 1; }
 .is-fixed .crash__half { animation: none; }

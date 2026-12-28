@@ -119,6 +119,7 @@
       minTeam: defaultCfg.minTeam != null ? defaultCfg.minTeam : 2,
       maxTeam: defaultCfg.maxTeam != null ? defaultCfg.maxTeam : 3,
       maxSquads: defaultCfg.maxSquads != null ? defaultCfg.maxSquads : null,
+      showSpots: defaultCfg.showSpots !== false,
       bannerEnabled: defaultCfg.bannerEnabled === true,
       bannerText: defaultCfg.bannerText || null,
       footerTagline: defaultCfg.footerTagline || null,
@@ -414,6 +415,7 @@
     $('[data-cfg="minTeam"]').value = cfg.minTeam != null ? cfg.minTeam : 2;
     $('[data-cfg="maxTeam"]').value = cfg.maxTeam != null ? cfg.maxTeam : 3;
     $('[data-cfg="maxSquads"]').value = cfg.maxSquads != null ? cfg.maxSquads : '';
+    $('[data-cfg="showSpots"]').checked = cfg.showSpots !== false;
     $('[data-cfg="bannerEnabled"]').checked = cfg.bannerEnabled === true;
     $('[data-cfg="bannerText"]').value = cfg.bannerText || '';
     $('[data-cfg="closedMessage"]').value = cfg.closedMessage || '';
@@ -920,6 +922,7 @@
       `  minTeam: ${c.minTeam},`,
       `  maxTeam: ${c.maxTeam},`,
       `  maxSquads: ${c.maxSquads == null ? 'null' : c.maxSquads},`,
+      `  showSpots: ${c.showSpots},`,
       '',
       `  bannerEnabled: ${c.bannerEnabled},`,
       `  bannerText: ${quote(c.bannerText)},`,
@@ -995,6 +998,7 @@
       minTeam,
       maxTeam,
       maxSquads: capRaw === '' ? null : parseInt(capRaw, 10),
+      showSpots: $('[data-cfg="showSpots"]').checked,
       bannerEnabled: $('[data-cfg="bannerEnabled"]').checked,
       bannerText: $('[data-cfg="bannerText"]').value.trim() || null,
       footerTagline: $('[data-cfg="footerTagline"]').value.trim() || null,
@@ -1037,8 +1041,14 @@
         saveLocalConfig(state.config);
         fillConfigForm(state.config);
         updateStats();
-        setStatus(configStatus, 'Saved. The live registration site now shows these updates.');
-        showToast('Saved. The live site is updated.');
+        // An Apps Script from before this setting existed saves everything else and drops it.
+        if (!payload.showSpots && state.config.showSpots !== false) {
+          setStatus(configStatus, 'Everything else was saved, but places left is still showing. Update the Apps Script, then turn it off again.', true);
+          showToast('Places left could not be hidden.', true);
+        } else {
+          setStatus(configStatus, 'Saved. The live registration site now shows these updates.');
+          showToast('Saved. The live site is updated.');
+        }
       }
     } catch (err) {
       setStatus(configStatus, (err && err.isDiagnostic) ? err.message : 'Could not reach the server. Check your connection and try again.', true);

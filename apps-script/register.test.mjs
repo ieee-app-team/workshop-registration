@@ -454,3 +454,16 @@ test('security: Code.gs fails closed on default placeholder ADMIN_KEY and admin.
   assert.equal(adminSrc.includes('EXPECTED_FNV32'), false);
   assert.equal(adminSrc.includes('verifyPinLocally'), false);
 });
+
+test('places left can be hidden and shown again without touching the limit', () => {
+  const app = loadApp(source, { ADMIN_KEY: 'pin-5555' });
+  const save = (more) => app.post({ action: 'admin_save_config', adminKey: 'pin-5555', config: { open: true, minTeam: 2, maxTeam: 3, maxSquads: 1, ...more } });
+  assert.equal(app.doGet().config.showSpots, true);
+  assert.equal(save({ showSpots: false }).config.showSpots, false);
+  assert.equal(app.doGet().config.showSpots, false);
+  assert.equal(app.post(squad()).ok, true);
+  assert.equal(app.doGet().meta.effectiveOpen, false);
+  assert.equal(save({ showSpots: true }).config.showSpots, true);
+  assert.equal(app.doGet().config.showSpots, true);
+  assert.equal(save({}).config.showSpots, true);
+});
