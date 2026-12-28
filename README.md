@@ -27,8 +27,8 @@ Open the private organiser panel route on the site and sign in with the PIN. The
 Saved changes show on the live site straight away and override `config.js`, which is only the fallback.
 The deadline text does not close the form. Set "Close automatically at" for that.
 
-## Answers to the three exhibits
-A `normal`, B `3`, C `false`. The letters spell FIX.
+## The three exhibits
+Keep the answers out of this public repository. `exhibits.js` stores a hash of each answer and encodes the letters and clues, so they cannot be read at a glance. It is a warm-up, not a lock: anyone determined can still work them out in the browser.
 
 ## Test
     node --test apps-script/register.test.mjs
