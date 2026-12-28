@@ -21,7 +21,7 @@ The Sheet holds students' phone numbers and emails, so share it only with the or
 ## Run the event from the organiser panel
 Open the private organiser panel route on the site and sign in with the PIN. The public site does not link to it.
 
-- **Registrations:** search, filter, check in, edit or delete squads, copy emails, download Excel or CSV.
+- **Registrations:** search, filter (including squads of 2 or 3), check in, edit or delete squads, copy emails, download Excel or CSV.
 - **Event and site:** date, venue, places, closing time, announcement, messages, WhatsApp link and footer.
 
 Saved changes show on the live site straight away and override `config.js`, which is only the fallback.

@@ -55,6 +55,7 @@
   const filterDept = $('[data-filter-dept]');
   const filterYear = $('[data-filter-year]');
   const filterCheckin = $('[data-filter-checkin]');
+  const filterSize = $('[data-filter-size]');
   const refreshBtn = $('[data-refresh]');
   const copyEmailsBtn = $('[data-copy-emails]');
   const exportXlsxBtn = $('[data-export-xlsx]');
@@ -305,13 +306,17 @@
     if (sorted.includes(current)) filterDept.value = current;
   }
 
+  const squadSize = (r) => Number(r.size) || (r.members ? r.members.length : 0);
+
   function filteredRegistrations() {
     const q = searchInput.value.trim().toLowerCase();
     const dept = filterDept.value.trim().toUpperCase();
     const year = filterYear.value.trim();
     const ci = filterCheckin.value;
+    const size = Number($('input:checked', filterSize).value); // 0 = every size
 
     return state.registrations.filter((r) => {
+      if (size && squadSize(r) !== size) return false;
       if (ci === 'yes' && !r.checkedIn) return false;
       if (ci === 'no' && r.checkedIn) return false;
       const members = r.members || [];
@@ -329,6 +334,10 @@
   }
 
   function renderRegistrations() {
+    $$('[data-size-count]', filterSize).forEach((el) => {
+      const size = Number(el.dataset.sizeCount);
+      el.textContent = state.registrations.filter((r) => !size || squadSize(r) === size).length;
+    });
     const list = filteredRegistrations();
     regBody.replaceChildren();
     if (!list.length) {
@@ -759,6 +768,7 @@
   filterDept.addEventListener('change', renderRegistrations);
   filterYear.addEventListener('change', renderRegistrations);
   filterCheckin.addEventListener('change', renderRegistrations);
+  filterSize.addEventListener('change', renderRegistrations);
   refreshBtn.addEventListener('click', refreshData);
 
   resetEndpointBtn.addEventListener('click', () => {

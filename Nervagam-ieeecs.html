@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="admin.css?v=8">
+<link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body>
 <a class="skip" href="#admin-main">Skip to content</a>
@@ -77,6 +77,17 @@
 
     <!-- Registrations Panel -->
     <div class="panel" role="tabpanel" data-panel="registrations">
+      <fieldset class="seg size-filter" aria-label="Show squads by size" data-filter-size>
+        <div>
+          <input type="radio" name="squadSize" id="squad-size-all" value="" checked>
+          <label for="squad-size-all">All squads <b data-size-count="">0</b></label>
+          <input type="radio" name="squadSize" id="squad-size-2" value="2">
+          <label for="squad-size-2">2 members <b data-size-count="2">0</b></label>
+          <input type="radio" name="squadSize" id="squad-size-3" value="3">
+          <label for="squad-size-3">3 members <b data-size-count="3">0</b></label>
+        </div>
+      </fieldset>
+
       <div class="toolbar">
         <div class="toolbar__filters">
           <input class="toolbar__search" type="search" placeholder="Squad, name, register number or email" aria-label="Search registrations" data-search>
@@ -356,6 +367,6 @@
 
 <script src="config.js?v=4"></script>
 <script src="xlsx.js"></script>
-<script src="admin.js?v=7"></script>
+<script src="admin.js?v=8"></script>
 </body>
 </html>

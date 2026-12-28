@@ -50,6 +50,9 @@ input, select, textarea { color-scheme: dark; }
 .panel { display: grid; gap: var(--space-lg); min-width: 0; }
 
 /* registrations */
+.size-filter { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; }
+.size-filter label { gap: var(--space-xs); padding-inline: var(--space-md); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.size-filter b { font-weight: 900; font-variant-numeric: tabular-nums; }
 .toolbar { display: grid; gap: var(--space-sm); }
 .toolbar__filters { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 10rem); gap: var(--space-xs); }
 .reg-table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm); }
@@ -136,6 +139,7 @@ section.setting { display: grid; align-content: start; gap: var(--space-md); pad
   .card-fields { grid-template-columns: minmax(0, 1fr); }
   .toolbar__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .toolbar__filters [data-filter-dept] { grid-column: 1 / -1; }
+  .size-filter label { flex: 1 1 0; flex-direction: column; gap: 0; justify-content: center; padding-inline: var(--space-2xs); }
   .admin-bar__in { gap: var(--space-xs); }
   .admin-bar__in > a { font-size: var(--text-md); }
   .admin-bar__actions { flex-wrap: nowrap; }
